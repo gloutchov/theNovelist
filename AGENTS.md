@@ -40,6 +40,7 @@ Quando disponibili, usa le skill HOME per la manutenzione di The Novelist.
 
 - `$documentazione-progetto` per README e manuali. Segui [Documentazione](#documentazione) e usa `MAPS.md` per la mappa del repository.
 - `$autorizzazioni-progetto` per consenso, invio di capitoli, audio o memoria a servizi esterni e cancellazioni. Applica le regole di [AI e privacy](#ai-e-privacy).
+- `$memoria-wiki` per manutenzione e verifica della memoria Wiki. Segui la variante gestita dall'app descritta in [Memoria progetto e wiki locale](SECURITY_MODEL.md#9-memoria-progetto-e-wiki-locale). Tratta `project.db` come fonte di verità e usa i flussi dell'app per aggiornare i dati. Consulta le pagine generate in `wiki/` e usa il sync deterministico per rigenerarle. Riporta nel resoconto le anomalie e la correzione a monte da verificare.
 - `$github-home` per identità e verifiche Git comuni. Per approvazioni, CI e release segui le regole di questo file, di `PLAN.md` e di `STARTUP_PREFERENCES.md`.
 
 ## Architettura e manutenibilita
