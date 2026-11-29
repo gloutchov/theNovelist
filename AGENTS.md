@@ -34,6 +34,14 @@ The Novelist e una app desktop Electron + React + TypeScript per la scrittura na
 - Quando tocchi UI, verifica anche layout mobile/desktop se il cambiamento puo alterare overflow o modali.
 - Aggiorna la documentazione collegata quando cambi comportamento utente, sicurezza, packaging, i18n o struttura del repository.
 
+## Skill Codex
+
+Quando disponibili, usa le skill HOME per la manutenzione di The Novelist.
+
+- `$documentazione-progetto` per README e manuali. Segui [Documentazione](#documentazione) e usa `MAPS.md` per la mappa del repository.
+- `$autorizzazioni-progetto` per consenso, invio di capitoli, audio o memoria a servizi esterni e cancellazioni. Applica le regole di [AI e privacy](#ai-e-privacy).
+- `$github-home` per identità e verifiche Git comuni. Per approvazioni, CI e release segui le regole di questo file, di `PLAN.md` e di `STARTUP_PREFERENCES.md`.
+
 ## Architettura e manutenibilita
 
 - Evita soluzioni monolitiche: nuove funzionalita non devono essere accumulate in file gia grandi se possono essere isolate in moduli, componenti, hook o helper dedicati.
