@@ -84,7 +84,7 @@ La checklist minima di chiusura milestone deve includere:
 
 ## Branch, commit e merge
 
-- Per impostazione predefinita, tutte le attivita' Git e GitHub devono essere registrate sull'utenza privata GitHub `gloutchov`, associata all'indirizzo `gloutchov@gmail.com`.
+- Per impostazione predefinita, tutte le attivita' Git e GitHub devono essere registrate sull'utenza privata GitHub `gloutchov`, associata all'indirizzo `48152702+gloutchov@users.noreply.github.com`.
 - Prima di eseguire operazioni Git o GitHub, verificare che l'identita' autore configurata e l'account GitHub autenticato corrispondano all'utenza privata prevista. La verifica si applica anche a commit, push, PR, issue, tag, release e avvii manuali di workflow.
 - Usare un'utenza aziendale solo quando viene indicato esplicitamente per il progetto o per l'attivita' corrente.
 - Se non e' possibile verificare con certezza l'identita' configurata, se le configurazioni locali e remote non coincidono oppure se vi e' qualunque dubbio sull'utenza da usare, fermarsi e chiedere conferma al progettista prima di eseguire qualsiasi operazione Git o GitHub.

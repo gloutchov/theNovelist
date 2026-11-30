@@ -66,7 +66,7 @@ Verifica locale del 26 settembre 2026: `typecheck`, `lint` (solo warning preesis
 
 Verifica API reale del 26 settembre 2026: aperta soltanto una copia temporanea del progetto di test dell'utente nella build macOS pacchettizzata. La chiave gia protetta dall'app e risultata disponibile senza leggerla o copiarla. Una frase sintetica italiana di circa 3,5 secondi ha prodotto testo finale con parole attese sia con `gpt-live-transcribe` sia con `gpt-realtime-whisper`. Anche il pulsante dell'editor capitolo ha inserito una sola volta il testo finale tramite API reale e flusso audio sintetico. Il permesso macOS per il microfono fisico risulta ancora `not-determined`; quella prova richiedera un consenso di sistema. Restano la prova del microfono fisico e la verifica su Windows. La copia temporanea e stata eliminata dopo i test; nessuna trascrizione o chiave e stata stampata nei log di verifica.
 
-Identita per il gate Git: account GitHub autenticato `gloutchov`, tag `v6.1.0` assente in locale e su `origin` prima dell'integrazione. Il progettista ha scelto `Gloutchov <gloutchov@gmail.com>` per commit, merge e tag, coerente con `AGENTS.md` e con l'ultima release `v6.0.5`.
+Identita per il gate Git: account GitHub autenticato `gloutchov`, tag `v6.1.0` assente in locale e su `origin` prima dell'integrazione. Il progettista ha scelto `Gloutchov <48152702+gloutchov@users.noreply.github.com>` per commit, merge e tag, coerente con `AGENTS.md` e con l'ultima release `v6.0.5`.
 
 ## C2 - Whisper offline e fallback selezionabile
 
