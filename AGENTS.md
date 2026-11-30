@@ -25,7 +25,7 @@ The Novelist e una app desktop Electron + React + TypeScript per la scrittura na
 ## Regole operative
 
 - Prima di modificare, controlla lo stato del worktree con `git status --short`.
-- Prima di commit, push, PR, tag, release o workflow manuali verifica identita Git, remote e account GitHub autenticato; la predefinita e `Gloutchov <gloutchov@gmail.com>` sull'account privato `gloutchov`. Se l'identita non e verificabile o non coincide, fermati prima dell'operazione e chiedi indicazioni.
+- Prima di commit, push, PR, tag, release o workflow manuali verifica identita Git, remote e account GitHub autenticato; la predefinita e `Gloutchov <48152702+gloutchov@users.noreply.github.com>` sull'account privato `gloutchov`. Se l'identita non e verificabile o non coincide, fermati prima dell'operazione e chiedi indicazioni.
 - Non revertire modifiche non tue. Il repo puo essere sporco per lavoro utente in corso.
 - Mantieni gli interventi piccoli e coerenti con i pattern esistenti.
 - Usa `apply_patch` per edit manuali.
