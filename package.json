@@ -104,18 +104,18 @@
     }
   },
   "dependencies": {
-    "@tiptap/extension-font-family": "^3.34.0",
-    "@tiptap/extension-text-align": "^3.34.0",
+    "@tiptap/extension-font-family": "^3.35.0",
+    "@tiptap/extension-text-align": "^3.35.0",
     "@tiptap/extension-text-style": "^3.34.0",
-    "@tiptap/react": "^3.34.0",
-    "@tiptap/starter-kit": "^3.34.0",
+    "@tiptap/react": "^3.35.0",
+    "@tiptap/starter-kit": "^3.35.0",
     "@xyflow/react": "^12.12.1",
     "better-sqlite3": "^13.2.0",
-    "docx": "^9.15.4",
+    "docx": "^9.16.0",
     "jszip": "^3.10.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "ws": "^8.23.0",
+    "ws": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
