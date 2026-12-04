@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Versione sorgente / Source version:</strong> 6.3.1<br />
+  <strong>Versione sorgente / Source version:</strong> 6.3.2<br />
   <strong>Piattaforme / Platforms:</strong> macOS, Windows<br />
   <strong>Licenza / License:</strong> Apache 2.0<br />
   <strong>Sito / Website:</strong> <a href="https://thenovelist.glaucosilvestri.it/">thenovelist.glaucosilvestri.it</a>
@@ -25,7 +25,7 @@ L'app nasce come progetto personale realizzato con assistenza AI. Il codice e op
 
 ### Download e distribuzione
 
-La versione sorgente e 6.3.1. Scarica [l'ultima release pubblicata su GitHub](https://github.com/gloutchov/theNovelist/releases/latest), con distributivi e checksum SHA-256.
+La versione sorgente e 6.3.2. Scarica [l'ultima release pubblicata su GitHub](https://github.com/gloutchov/theNovelist/releases/latest), con distributivi e checksum SHA-256.
 
 - Build supportate: macOS e Windows.
 - Build non firmate: su macOS puo comparire Gatekeeper; su Windows puo comparire SmartScreen o un avviso di autore sconosciuto.
@@ -134,7 +134,7 @@ The app started as a personal project built with AI assistance. The code is open
 
 ### Download and Distribution
 
-The source version is 6.3.1. Download [the latest published GitHub release](https://github.com/gloutchov/theNovelist/releases/latest), including distributables and SHA-256 checksums.
+The source version is 6.3.2. Download [the latest published GitHub release](https://github.com/gloutchov/theNovelist/releases/latest), including distributables and SHA-256 checksums.
 
 - Supported builds: macOS and Windows.
 - Unsigned builds: macOS Gatekeeper or Windows SmartScreen may show first-run warnings.

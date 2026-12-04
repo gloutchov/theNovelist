@@ -229,6 +229,26 @@ Correzioni: 13 `react-hooks/set-state-in-effect` dopo il plugin 7.1.1, e il tipo
 - **Local validation:** JavaScript syntax, diff, and headless browser rendering on desktop 1440px and mobile 390px, in Italian and English; language switching, prices, both links, no overflow, and no JavaScript errors checked. `/releases/latest` returned HTTP 200 and redirected to published release `v6.3.1`. No CSS, renderer, or app runtime change; application tests were not repeated locally for this static change.
 - **Integration:** check PR and main CI, Pages publication, and the public website before removing the branch.
 
+## Patch 6.3.2 - Aggiornamenti Dependabot di dicembre
+
+### Italiano
+
+- **Stato:** verificata localmente, in attesa di revisione.
+- **Branch:** `patch/6.3.2-dependabot`, da `main` `4e14914`.
+- **Versione:** `6.3.1` → `6.3.2` (`+0.0.1`). Tag previsto `v6.3.2`. Release da decidere dopo la revisione.
+- **Modifiche:** la patch integra gli aggiornamenti delle PR #26, #27 e #29. Allinea i pacchetti TipTap a `3.35.0` e aggiorna Vitest e `@vitest/coverage-v8` insieme alla `5.0.5` per risolvere la PR #30. La PR #28 richiede supporto a TypeScript 7 in `typescript-eslint`. La versione `8.74.0` accetta TypeScript `<6.1.0`, quindi il lockfile usa TypeScript `5.9.3`.
+- **Verifiche macOS con Node 24:** `npm ci`, typecheck, lint (0 errori, 21 avvisi), build, 121 test unitari con copertura V8, 46 E2E browser e 3 E2E Electron. Ripristinato il modulo SQLite per Node dopo i test Electron.
+- **Verifiche residue:** i quattro test Whisper con fixture esterne sono stati saltati. Windows e i pacchetti di release richiedono una verifica dedicata in caso di distribuzione.
+
+### English
+
+- **Status:** validated locally and awaiting review.
+- **Branch:** `patch/6.3.2-dependabot`, from `main` at `4e14914`.
+- **Version:** `6.3.1` → `6.3.2` (`+0.0.1`). Proposed tag `v6.3.2`. Release decision pending review.
+- **Changes:** the patch incorporates the updates from PRs #26, #27, and #29. It aligns the TipTap packages at `3.35.0` and updates Vitest and `@vitest/coverage-v8` together to `5.0.5` to resolve PR #30. PR #28 requires TypeScript 7 support in `typescript-eslint`. Version `8.74.0` accepts TypeScript `<6.1.0`, so the lockfile uses TypeScript `5.9.3`.
+- **macOS validation with Node 24:** `npm ci`, typecheck, lint (0 errors, 21 warnings), build, 121 unit tests with V8 coverage, 46 browser E2E tests, and 3 Electron E2E tests. The SQLite module was restored for Node after the Electron tests.
+- **Remaining validation:** the four Whisper tests that require external fixtures were skipped. Windows and release packages require dedicated validation for distribution.
+
 ## P1 - Verifica della dettatura con microfono fisico su Windows
 
 - **Stato:** da pianificare; nessuna esecuzione prevista senza riclassificazione esplicita.
