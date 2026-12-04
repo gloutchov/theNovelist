@@ -233,7 +233,7 @@ Correzioni: 13 `react-hooks/set-state-in-effect` dopo il plugin 7.1.1, e il tipo
 
 ### Italiano
 
-- **Stato:** verificata localmente, in attesa di revisione.
+- **Stato:** integrata in `main` con la PR #31. CI di `main` superata sul merge `0a898e5`.
 - **Branch:** `patch/6.3.2-dependabot`, da `main` `4e14914`.
 - **Versione:** `6.3.1` → `6.3.2` (`+0.0.1`). Tag previsto `v6.3.2`. Release da decidere dopo la revisione.
 - **Modifiche:** la patch integra gli aggiornamenti delle PR #26, #27 e #29. Allinea i pacchetti TipTap a `3.35.0` e aggiorna Vitest e `@vitest/coverage-v8` insieme alla `5.0.5` per risolvere la PR #30. La PR #28 richiede supporto a TypeScript 7 in `typescript-eslint`. La versione `8.74.0` accetta TypeScript `<6.1.0`, quindi il lockfile usa TypeScript `5.9.3`.
@@ -242,12 +242,28 @@ Correzioni: 13 `react-hooks/set-state-in-effect` dopo il plugin 7.1.1, e il tipo
 
 ### English
 
-- **Status:** validated locally and awaiting review.
+- **Status:** merged into `main` through PR #31. The `main` CI passed on merge commit `0a898e5`.
 - **Branch:** `patch/6.3.2-dependabot`, from `main` at `4e14914`.
 - **Version:** `6.3.1` → `6.3.2` (`+0.0.1`). Proposed tag `v6.3.2`. Release decision pending review.
 - **Changes:** the patch incorporates the updates from PRs #26, #27, and #29. It aligns the TipTap packages at `3.35.0` and updates Vitest and `@vitest/coverage-v8` together to `5.0.5` to resolve PR #30. PR #28 requires TypeScript 7 support in `typescript-eslint`. Version `8.74.0` accepts TypeScript `<6.1.0`, so the lockfile uses TypeScript `5.9.3`.
 - **macOS validation with Node 24:** `npm ci`, typecheck, lint (0 errors, 21 warnings), build, 121 unit tests with V8 coverage, 46 browser E2E tests, and 3 Electron E2E tests. The SQLite module was restored for Node after the Electron tests.
 - **Remaining validation:** the four Whisper tests that require external fixtures were skipped. Windows and release packages require dedicated validation for distribution.
+
+## Patch 2026-12-04 - TypeScript 6.0.3
+
+### Italiano
+
+- **Branch:** `patch/typescript-6.0.3`, da `main` `0a898e5`.
+- **Modifiche:** TypeScript `5.9.3` → `6.0.3`. Il vincolo `~6.0.3` ammette patch della serie 6.0 compatibili con `typescript-eslint` 8.74.0. L'aggiornamento riguarda il toolchain di sviluppo. Versione sorgente `6.3.2`.
+- **Verifiche macOS con Node 24:** installazione pulita, typecheck, lint (0 errori, 21 avvisi), build, 121 test unitari con copertura V8 e 46 E2E browser. Due test Whisper saltati perché richiedono fixture esterne.
+- **PR #28:** l'aggiornamento a TypeScript 7 richiede una versione di `typescript-eslint` compatibile.
+
+### English
+
+- **Branch:** `patch/typescript-6.0.3`, from `main` at `0a898e5`.
+- **Changes:** TypeScript `5.9.3` → `6.0.3`. The `~6.0.3` range allows 6.0 patches compatible with `typescript-eslint` 8.74.0. The update applies to the development toolchain. Source version `6.3.2`.
+- **macOS validation with Node 24:** clean install, typecheck, lint (0 errors, 21 warnings), build, 121 unit tests with V8 coverage, and 46 browser E2E tests. Two Whisper tests were skipped because they require external fixtures.
+- **PR #28:** the upgrade to TypeScript 7 requires a compatible `typescript-eslint` version.
 
 ## P1 - Verifica della dettatura con microfono fisico su Windows
 
