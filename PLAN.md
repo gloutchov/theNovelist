@@ -290,6 +290,10 @@ Test richiesti: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm 
 
 Documentazione: `MAPS.md`, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `SECURITY_MODEL.md` e `PLAN.md` allineati al pin Electron `45.5.0` e alla versione sorgente `6.3.2`. Nessun bump di versione.
 
+Decisione release: sì. La giustificano Electron `45.5.0`, TipTap e `docx`, che cambiano il runtime, più le modifiche della PR #31 mai rilasciate. Gli alert di `cross-spawn` riguardano solo lo sviluppo e da soli non giustificherebbero una release. Tag `v6.3.2` e GitHub Release solo dopo il sì esplicito di Glauco.
+
+Workflow: al merge parte solo `ci.yml` (quality ed Electron Smoke, macOS). Pages non parte. Release solo manuale (`workflow_dispatch`). Il push di un tag non avvia nulla.
+
 ### English
 
 - **Status:** M. Not closed: it stays M until Glauco approves it, then it is renamed to C4.
@@ -311,12 +315,17 @@ Required tests: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm 
 
 Documentation: `MAPS.md`, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `SECURITY_MODEL.md`, and `PLAN.md` aligned to the Electron `45.5.0` pin and source version `6.3.2`. No version bump.
 
+Release decision: yes. Electron `45.5.0`, TipTap, and `docx` change the runtime, and so do the still unreleased changes from PR #31. The `cross-spawn` alerts are development-only and would not justify a release by themselves. Tag `v6.3.2` and the GitHub Release wait for Glauco's explicit yes.
+
+Workflows: merge starts only `ci.yml` (quality and Electron Smoke, macOS). Pages does not run. Release is manual only (`workflow_dispatch`). Pushing a tag starts nothing.
+
 ### Checklist di chiusura
 
 - [ ] CI verde sullo SHA di questa patch.
 - [ ] Revisione di Vesta (qualita e sicurezza).
 - [ ] Revisione di Vulcano (revisione tecnica).
-- [ ] Verifica del packaging Windows senza privilegi di amministratore.
+- [ ] Prova manuale sul PC Windows 11 di Glauco, senza privilegi di amministratore: `npm ci`, `npm run test:e2e:install`, `npm run test:e2e`, `npm run pack` e `npm run dist:win`, se possibile in un percorso con spazi. Liste TipTap 3.35.1: "Dr." e "Ms." non diventano elenchi numerati. Export DOCX di un capitolo.
+- [ ] Manual check on Glauco's Windows 11 PC, without administrator rights: `npm ci`, `npm run test:e2e:install`, `npm run test:e2e`, `npm run pack`, and `npm run dist:win`, in a path with spaces if possible. TipTap 3.35.1 lists: "Dr." and "Ms." do not become numbered lists. DOCX export of one chapter.
 - [ ] Merge eseguito da Glauco.
 - [ ] Tag `v6.3.2` e GitHub Release solo dopo un si esplicito di Glauco per quella release.
 
