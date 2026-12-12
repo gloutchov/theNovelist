@@ -292,7 +292,7 @@ Documentazione: `MAPS.md`, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `SECURITY_MODEL.m
 
 Decisione release: si. La giustificano Electron `45.7.0`, TipTap e `docx`, che cambiano il runtime, piu le modifiche della PR #31 mai rilasciate. Gli alert di `cross-spawn` riguardano solo lo sviluppo e da soli non giustificherebbero una release. Il tag annotato `milestone/C4`, il tag `v6.3.2` e la GitHub Release si creano solo dopo il si esplicito di Glauco.
 
-Workflow: al merge parte solo `ci.yml` (quality ed Electron Smoke, macOS). Pages non parte. Release solo manuale (`workflow_dispatch`). Il push di un tag non avvia nulla.
+Workflow: al merge parte `ci.yml` (quality ed Electron Smoke, macOS) e puo partire anche il controllo Dependabot Updates per il cambio di `dependabot.yml`. Pages non parte. Release solo manuale (`workflow_dispatch`). Il push di un tag non avvia nulla.
 
 ### English
 
@@ -317,7 +317,7 @@ Documentation: `MAPS.md`, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `SECURITY_MODEL.md
 
 Release decision: yes. Electron `45.7.0`, TipTap, and `docx` change the runtime, and so do the still unreleased changes from PR #31. The `cross-spawn` alerts are development-only and would not justify a release by themselves. The annotated tag `milestone/C4`, tag `v6.3.2`, and the GitHub Release wait for Glauco's explicit yes.
 
-Workflows: merge starts only `ci.yml` (quality and Electron Smoke, macOS). Pages does not run. Release is manual only (`workflow_dispatch`). Pushing a tag starts nothing.
+Workflows: merge starts `ci.yml` (quality and Electron Smoke, macOS) and can also start the Dependabot Updates check because `dependabot.yml` changed. Pages does not run. Release is manual only (`workflow_dispatch`). Pushing a tag starts nothing.
 
 ### Checklist di chiusura
 
