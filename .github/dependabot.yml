@@ -32,6 +32,8 @@ updates:
     ignore:
       - dependency-name: 'electron' # major in milestone dedicate (come M27/M49)
         update-types: ['version-update:semver-major']
+      - dependency-name: 'typescript' # rimuovere quando typescript-eslint supporterà TypeScript 7.1 (PR #28 rimandata)
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: 'github-actions'
     directory: '/'

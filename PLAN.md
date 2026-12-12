@@ -2,6 +2,8 @@
 
 Stato al 26 settembre 2026: C1 pubblicata come tag `v6.1.0`; C2 pubblicata come tag e GitHub Release [`v6.2.0`](https://github.com/gloutchov/theNovelist/releases/tag/v6.2.0). Il branch `milestone/6.2.0-whisper-fallback` e stato integrato in `main`; la versione sorgente e `6.2.0`. La prova del microfono fisico su Windows rimane un limite noto, registrato in P1.
 
+Allineamento storico, senza ricostruire le voci gia scritte: `6.3.0` (C3, tag e release `v6.3.0`) e `6.3.1` (patch, tag e release `v6.3.1`) sono gia state rilasciate. La versione sorgente su `main` e `6.3.2`; il tag `v6.3.2` non esiste ancora. La voce esecutiva aperta e M4.
+
 ## Regole di esecuzione
 
 - `C1` e `C2` registrano le milestone accettate e rilasciate. Dopo la checklist di chiusura, rinomina una voce `M` completata in `C`, mantenendo il numero. Eventuali idee future vanno in voci `P1`, `P2`, ecc. e non si eseguono senza riclassificazione esplicita del progettista.
@@ -235,7 +237,7 @@ Correzioni: 13 `react-hooks/set-state-in-effect` dopo il plugin 7.1.1, e il tipo
 
 - **Stato:** integrata in `main` con la PR #31. CI di `main` superata sul merge `0a898e5`.
 - **Branch:** `patch/6.3.2-dependabot`, da `main` `4e14914`.
-- **Versione:** `6.3.1` → `6.3.2` (`+0.0.1`). Tag previsto `v6.3.2`. Release da decidere dopo la revisione.
+- **Versione:** `6.3.1` → `6.3.2` (`+0.0.1`). Tag previsto `v6.3.2`. La decisione di release non si prende in questa voce: e registrata in M4 (release si).
 - **Modifiche:** la patch integra gli aggiornamenti delle PR #26, #27 e #29. Allinea i pacchetti TipTap a `3.35.0` e aggiorna Vitest e `@vitest/coverage-v8` insieme alla `5.0.5` per risolvere la PR #30. La PR #28 richiede supporto a TypeScript 7 in `typescript-eslint`. La versione `8.74.0` accetta TypeScript `<6.1.0`, quindi il lockfile usa TypeScript `5.9.3`.
 - **Verifiche macOS con Node 24:** `npm ci`, typecheck, lint (0 errori, 21 avvisi), build, 121 test unitari con copertura V8, 46 E2E browser e 3 E2E Electron. Ripristinato il modulo SQLite per Node dopo i test Electron.
 - **Verifiche residue:** i quattro test Whisper con fixture esterne sono stati saltati. Windows e i pacchetti di release richiedono una verifica dedicata in caso di distribuzione.
@@ -244,7 +246,7 @@ Correzioni: 13 `react-hooks/set-state-in-effect` dopo il plugin 7.1.1, e il tipo
 
 - **Status:** merged into `main` through PR #31. The `main` CI passed on merge commit `0a898e5`.
 - **Branch:** `patch/6.3.2-dependabot`, from `main` at `4e14914`.
-- **Version:** `6.3.1` → `6.3.2` (`+0.0.1`). Proposed tag `v6.3.2`. Release decision pending review.
+- **Version:** `6.3.1` → `6.3.2` (`+0.0.1`). Proposed tag `v6.3.2`. The release decision is not made in this entry: it is recorded in M4 (release yes).
 - **Changes:** the patch incorporates the updates from PRs #26, #27, and #29. It aligns the TipTap packages at `3.35.0` and updates Vitest and `@vitest/coverage-v8` together to `5.0.5` to resolve PR #30. PR #28 requires TypeScript 7 support in `typescript-eslint`. Version `8.74.0` accepts TypeScript `<6.1.0`, so the lockfile uses TypeScript `5.9.3`.
 - **macOS validation with Node 24:** `npm ci`, typecheck, lint (0 errors, 21 warnings), build, 121 unit tests with V8 coverage, 46 browser E2E tests, and 3 Electron E2E tests. The SQLite module was restored for Node after the Electron tests.
 - **Remaining validation:** the four Whisper tests that require external fixtures were skipped. Windows and release packages require dedicated validation for distribution.
@@ -264,6 +266,94 @@ Correzioni: 13 `react-hooks/set-state-in-effect` dopo il plugin 7.1.1, e il tipo
 - **Changes:** TypeScript `5.9.3` → `6.0.3`. The `~6.0.3` range allows 6.0 patches compatible with `typescript-eslint` 8.74.0. The update applies to the development toolchain. Source version `6.3.2`.
 - **macOS validation with Node 24:** clean install, typecheck, lint (0 errors, 21 warnings), build, 121 unit tests with V8 coverage, and 46 browser E2E tests. Two Whisper tests were skipped because they require external fixtures.
 - **PR #28:** the upgrade to TypeScript 7 requires a compatible `typescript-eslint` version.
+
+## M4 - Patch 6.3.2 dipendenze
+
+### Italiano
+
+- **Stato:** C4. Approvata da Glauco il 12/12/2026 («Si rilascia»).
+- **Branch:** `patch/6.3.2-deps`, da `main` `dcf70e38`.
+- **Versione/tag:** versione sorgente invariata `6.3.2`. Nessun bump. Tag previsti e non creati: `v6.3.2` e il checkpoint annotato `milestone/C4`. Si creano dopo il merge, insieme, solo con il si esplicito di Glauco. `v6.3.2` non esiste in locale ne su origin.
+- **Incremento:** nessuno su questa voce. La `6.3.2` e gia nel sorgente dalla PR #31 e non e mai stata taggata.
+- **Scopo:** sostituire le PR Dependabot #32, #33 e #34 applicando gli aggiornamenti sul main attuale, senza merge dei rami Dependabot. Chiudere gli alert #158 (critical) e #170 (high) di `cross-spawn` portandolo a `7.1.2`. Ignorare in Dependabot le major di TypeScript finche `typescript-eslint` non supporta TypeScript 7.1 (PR #28 rimandata). TypeScript resta `6.0.3`.
+- **Nota:** la `6.3.2` include anche le modifiche della PR #31, gia in `main` e mai rilasciate. I tag `milestone/C4` e `v6.3.2`, quando Glauco li autorizzera, copriranno sia quella PR sia questi aggiornamenti.
+- **Modifiche:** TipTap `3.35.0` → `3.35.1` (diretti e transitivi dello starter kit), `docx` `9.16.0` → `9.16.2`, `@playwright/test` `1.65.1` → `1.65.2`, `@types/node` `26.6.6` → `26.6.11`, Vitest e `@vitest/coverage-v8` `5.0.5` → `5.1.2`, Electron pin esatto `45.4.1` → `45.7.0`, ESLint `10.15.0` → `10.16.0`. `cross-spawn` `7.0.6` → `7.1.2` tramite `npm update`, senza `overrides`. In `.github/dependabot.yml`, ignore `version-update:semver-major` per `typescript`.
+
+Criteri di accettazione:
+
+- `npm ls cross-spawn` non mostra alcuna copia inferiore a `7.1.0`; la versione risolta e `7.1.2`.
+- Le versioni sopra sono nel `package.json` e nel lockfile. TypeScript resta `~6.0.3`.
+- Il lock non aggiorna altre dipendenze oltre a quelle trascinate da questi bump. L'app non usa l'estensione RubyText di TipTap.
+- Lint, typecheck e i test della CI eseguibili in locale passano, oppure l'omissione e motivata.
+
+Test richiesti: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`. Lo smoke Electron della CI gira su macOS e non e ripetibile su questo ambiente Linux.
+
+Documentazione: `MAPS.md`, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `SECURITY_MODEL.md` e `PLAN.md` allineati al pin Electron `45.7.0` e alla versione sorgente `6.3.2`. Nessun bump di versione.
+
+Decisione release: si. La giustificano Electron `45.7.0`, TipTap e `docx`, che cambiano il runtime, piu le modifiche della PR #31 mai rilasciate. Gli alert di `cross-spawn` riguardano solo lo sviluppo e da soli non giustificherebbero una release. Il tag annotato `milestone/C4`, il tag `v6.3.2` e la GitHub Release si creano solo dopo il si esplicito di Glauco.
+
+Workflow: al merge parte `ci.yml` (quality ed Electron Smoke, macOS) e puo partire anche il controllo Dependabot Updates per il cambio di `dependabot.yml`. Pages non parte. Release solo manuale (`workflow_dispatch`). Il push di un tag non avvia nulla.
+
+### English
+
+- **Status:** C4. Approved by Glauco on 12/12/2026 ("Si rilascia").
+- **Branch:** `patch/6.3.2-deps`, from `main` at `dcf70e38`.
+- **Version/tag:** source version unchanged at `6.3.2`. No bump. Proposed tags, not created: `v6.3.2` and the annotated checkpoint `milestone/C4`. They are created after the merge, together, only with Glauco's explicit yes. `v6.3.2` does not exist locally or on origin.
+- **Increment:** none on this entry. `6.3.2` is already in the source from PR #31 and has never been tagged.
+- **Goal:** replace Dependabot PRs #32, #33, and #34 by applying the updates on current main, without merging the Dependabot branches. Close cross-spawn alerts #158 (critical) and #170 (high) by moving it to `7.1.2`. Ignore TypeScript major updates in Dependabot until `typescript-eslint` supports TypeScript 7.1 (PR #28 postponed). TypeScript stays at `6.0.3`.
+- **Note:** `6.3.2` also includes the changes from PR #31, already on `main` and never released. When Glauco authorizes them, tags `milestone/C4` and `v6.3.2` will cover both that PR and these updates.
+- **Changes:** TipTap `3.35.0` → `3.35.1` (direct packages and starter-kit transitives), `docx` `9.16.0` → `9.16.2`, `@playwright/test` `1.65.1` → `1.65.2`, `@types/node` `26.6.6` → `26.6.11`, Vitest and `@vitest/coverage-v8` `5.0.5` → `5.1.2`, exact Electron pin `45.4.1` → `45.7.0`, ESLint `10.15.0` → `10.16.0`. `cross-spawn` `7.0.6` → `7.1.2` through `npm update`, with no `overrides`. `.github/dependabot.yml` ignores `version-update:semver-major` for `typescript`.
+
+Acceptance criteria:
+
+- `npm ls cross-spawn` shows no copy below `7.1.0`; the resolved version is `7.1.2`.
+- The versions above are in `package.json` and the lockfile. TypeScript stays at `~6.0.3`.
+- The lockfile does not update other dependencies beyond those pulled by these bumps. The app does not use TipTap's RubyText extension.
+- Lint, typecheck, and the CI tests that can run locally pass, or any omission is explained.
+
+Required tests: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`. The CI Electron smoke runs on macOS and cannot be repeated in this Linux environment.
+
+Documentation: `MAPS.md`, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `SECURITY_MODEL.md`, and `PLAN.md` aligned to the Electron `45.7.0` pin and source version `6.3.2`. No version bump.
+
+Release decision: yes. Electron `45.7.0`, TipTap, and `docx` change the runtime, and so do the still unreleased changes from PR #31. The `cross-spawn` alerts are development-only and would not justify a release by themselves. The annotated tag `milestone/C4`, tag `v6.3.2`, and the GitHub Release wait for Glauco's explicit yes.
+
+Workflows: merge starts `ci.yml` (quality and Electron Smoke, macOS) and can also start the Dependabot Updates check because `dependabot.yml` changed. Pages does not run. Release is manual only (`workflow_dispatch`). Pushing a tag starts nothing.
+
+### Checklist di chiusura
+
+#### Italiano
+
+- [ ] Implementazione completata sul branch. I test automatici sono quelli della CI.
+- [ ] CI verde sullo SHA finale: `quality` ed Electron Smoke su macOS.
+- [ ] Revisioni di Vesta (qualita e sicurezza) e di Vulcano (tecnica).
+- [ ] Documentazione IT/EN allineata: README, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `MAPS.md`, `SECURITY_MODEL.md`, `PLAN.md`.
+- [ ] Versione sorgente `6.3.2` allineata nei punti canonici. Nessun bump.
+- [ ] Prova manuale sul PC Windows 11 di Glauco, senza privilegi di amministratore, rimandata a dopo la release per decisione di Glauco (lunedi 14/12/2026; la nota e nel README). Resta da spuntare dopo quella prova: `npm ci`, `npm run test:e2e:install`, `npm run test:e2e`, `npm run pack` e `npm run dist:win`, se possibile in un percorso con spazi. Liste TipTap 3.35.1: "Dr." e "Ms." non diventano elenchi numerati. Export DOCX di un capitolo.
+- [ ] Approvazione di Glauco. Prima del merge, rinomina della voce da M4 a C4, con riepilogo, verifiche, limiti residui, versione `6.3.2` e tag di checkpoint `milestone/C4`.
+- [ ] Merge su `main` eseguito da Glauco e push di `main` verificato.
+- [ ] Tag annotati `milestone/C4` e `v6.3.2` creati dopo il merge, solo con il si esplicito di Glauco, e puntati al commit atteso.
+- [ ] GitHub Release, solo dopo quel si, con asset, checksum SHA-256 e note di release che indicano i limiti, come per la `v6.3.1`.
+- [ ] PR #32, #33 e #34 chiuse come superate, solo con il si di Glauco.
+- [ ] Branch `patch/6.3.2-deps` rimosso solo dopo merge, tag, CI e release verificati.
+- [ ] Rilettura degli alert #158 e #170 di `cross-spawn` dopo il merge. I limiti residui di sicurezza (`tar`, `minimatch` #171) restano documentati.
+- [ ] Pulizia dei file temporanei locali solo dopo conferma esplicita di Glauco.
+
+#### English
+
+- [ ] Implementation completed on the branch. Automatic tests are those run by CI.
+- [ ] CI green on the final SHA: `quality` and Electron Smoke on macOS.
+- [ ] Reviews by Vesta (quality and security) and Vulcano (technical).
+- [ ] IT/EN documentation aligned: README, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `MAPS.md`, `SECURITY_MODEL.md`, `PLAN.md`.
+- [ ] Source version `6.3.2` aligned in the canonical places. No bump.
+- [ ] Manual check on Glauco's Windows 11 PC, without administrator rights, deferred until after the release by Glauco's decision (Monday 14/12/2026; the note is in the README). It stays unchecked until that check: `npm ci`, `npm run test:e2e:install`, `npm run test:e2e`, `npm run pack`, and `npm run dist:win`, in a path with spaces if possible. TipTap 3.35.1 lists: "Dr." and "Ms." do not become numbered lists. DOCX export of one chapter.
+- [ ] Glauco's approval. Before the merge, rename the entry from M4 to C4, with the summary, checks, residual limits, version `6.3.2`, and checkpoint tag `milestone/C4`.
+- [ ] Merge into `main` done by Glauco, and the push of `main` verified.
+- [ ] Annotated tags `milestone/C4` and `v6.3.2` created after the merge, only with Glauco's explicit yes, and pointing at the expected commit.
+- [ ] GitHub Release, only after that yes, with assets, SHA-256 checksums, and release notes that state the limits, as for `v6.3.1`.
+- [ ] PRs #32, #33, and #34 closed as superseded, only with Glauco's yes.
+- [ ] Branch `patch/6.3.2-deps` removed only after the merge, tags, CI, and release are verified.
+- [ ] Re-read cross-spawn alerts #158 and #170 after the merge. Residual security limits (`tar`, minimatch #171) stay documented.
+- [ ] Local temporary files removed only after Glauco's explicit confirmation.
 
 ## P1 - Verifica della dettatura con microfono fisico su Windows
 

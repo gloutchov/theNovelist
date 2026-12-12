@@ -27,6 +27,8 @@ L'app nasce come progetto personale realizzato con assistenza AI. Il codice e op
 
 La versione sorgente e 6.3.2. Scarica [l'ultima release pubblicata su GitHub](https://github.com/gloutchov/theNovelist/releases/latest), con distributivi e checksum SHA-256.
 
+La 6.3.2 e stata verificata in CI su macOS (`quality` e Electron smoke) e su Linux (lint, typecheck, test unitari, e2e e smoke Electron). Non e ancora stata provata a mano su Windows 11. La prova manuale su Windows 11 senza amministratore e prevista per lunedi 14 dicembre 2026.
+
 - Build supportate: macOS e Windows.
 - Build non firmate: su macOS puo comparire Gatekeeper; su Windows puo comparire SmartScreen o un avviso di autore sconosciuto.
 - Checksum: gli artefatti di release includono SHA-256 quando generati dal workflow o da `npm run release:checksums`.
@@ -135,6 +137,8 @@ The app started as a personal project built with AI assistance. The code is open
 ### Download and Distribution
 
 The source version is 6.3.2. Download [the latest published GitHub release](https://github.com/gloutchov/theNovelist/releases/latest), including distributables and SHA-256 checksums.
+
+Version 6.3.2 was checked in CI on macOS (`quality` and Electron smoke) and on Linux (lint, typecheck, unit tests, e2e, and Electron smoke). It has not yet been tried by hand on Windows 11. The manual Windows 11 check, without administrator rights, is planned for Monday 14 December 2026.
 
 - Supported builds: macOS and Windows.
 - Unsigned builds: macOS Gatekeeper or Windows SmartScreen may show first-run warnings.
