@@ -271,7 +271,7 @@ Correzioni: 13 `react-hooks/set-state-in-effect` dopo il plugin 7.1.1, e il tipo
 
 ### Italiano
 
-- **Stato:** M. Non chiusa: resta M fino all'approvazione di Glauco, poi si rinomina in C4.
+- **Stato:** C4. Approvata da Glauco il 12/12/2026 («Si rilascia»).
 - **Branch:** `patch/6.3.2-deps`, da `main` `dcf70e38`.
 - **Versione/tag:** versione sorgente invariata `6.3.2`. Nessun bump. Tag previsti e non creati: `v6.3.2` e il checkpoint annotato `milestone/C4`. Si creano dopo il merge, insieme, solo con il si esplicito di Glauco. `v6.3.2` non esiste in locale ne su origin.
 - **Incremento:** nessuno su questa voce. La `6.3.2` e gia nel sorgente dalla PR #31 e non e mai stata taggata.
@@ -296,7 +296,7 @@ Workflow: al merge parte `ci.yml` (quality ed Electron Smoke, macOS) e puo parti
 
 ### English
 
-- **Status:** M. Not closed: it stays M until Glauco approves it, then it is renamed to C4.
+- **Status:** C4. Approved by Glauco on 12/12/2026 ("Si rilascia").
 - **Branch:** `patch/6.3.2-deps`, from `main` at `dcf70e38`.
 - **Version/tag:** source version unchanged at `6.3.2`. No bump. Proposed tags, not created: `v6.3.2` and the annotated checkpoint `milestone/C4`. They are created after the merge, together, only with Glauco's explicit yes. `v6.3.2` does not exist locally or on origin.
 - **Increment:** none on this entry. `6.3.2` is already in the source from PR #31 and has never been tagged.
