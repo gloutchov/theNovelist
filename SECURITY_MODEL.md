@@ -12,7 +12,7 @@ Questo documento riepiloga le misure di sicurezza implementate in The Novelist e
 
 ### 1. Modello operativo
 
-- App desktop Electron 45.4.1 (pin esatto, non `^`) con processi separati `main`, `preload` e `renderer`. Electron 40 non è più usato: era fuori supporto dal 1 luglio 2026.
+- App desktop Electron 45.5.0 (pin esatto, non `^`) con processi separati `main`, `preload` e `renderer`. Electron 40 non è più usato: era fuori supporto dal 1 luglio 2026.
 - Ogni progetto vive in una cartella locale con:
   - `project.db`: database SQLite principale;
   - `assets/`: immagini, export, allegati e fonti esterne importate;
@@ -276,8 +276,8 @@ Variabili ambiente rilevanti:
 6. Ollama può puntare a host non locali tramite `OLLAMA_HOST`; in quel caso il traffico non è necessariamente locale.
 7. Le release non firmate possono generare warning di sistema operativo e non offrono garanzia forte di provenienza.
 8. La CSP via `meta` non sostituisce header HTTP completi in eventuali scenari futuri serviti via rete.
-9. Electron 45 non supporta macOS 12. Il pin esatto `45.4.1` e l'ignore Dependabot delle major di `electron` tengono il runtime sulla 45 fino a una milestone successiva.
-10. `minimatch` (PR Dependabot #147) resta vulnerabile nelle dipendenze di sviluppo del packaging: `@electron/universal` usa `9.0.9` e `app-builder-lib` usa `10.2.6`; la correzione parte da `11.0.1`, fuori dai loro range. ESLint `10.15.0` usa invece `minimatch` `11.0.9`, corretto. L'audit del 24 novembre 2026 mantiene le stesse 6 segnalazioni moderate del main precedente alla PR #12, senza nuove segnalazioni per ESLint. La vulnerabilita del packaging resta aperta. `flatted` è a `3.4.4` e `picomatch` a `4.0.7`.
+9. Electron 45 non supporta macOS 12. Il pin esatto `45.5.0` e l'ignore Dependabot delle major di `electron` tengono il runtime sulla 45 fino a una milestone successiva.
+10. `minimatch` (PR Dependabot #147) resta vulnerabile nelle dipendenze di sviluppo del packaging: `@electron/universal` usa `9.0.9` e `app-builder-lib` usa `10.2.6`; la correzione parte da `11.0.1`, fuori dai loro range. ESLint `10.16.0` usa invece `minimatch` `11.0.9`, corretto. L'audit del 24 novembre 2026 mantiene le stesse 6 segnalazioni moderate del main precedente alla PR #12, senza nuove segnalazioni per ESLint. La vulnerabilita del packaging resta aperta. `flatted` è a `3.4.4` e `picomatch` a `4.0.7`.
 11. `setStoredCodexApiKey` scrive ancora il file cifrato in modo diretto. La riscrittura atomica vale solo per la rotazione in lettura.
 
 ### 16. Verifiche consigliate prima di release
@@ -301,7 +301,7 @@ This document summarizes the security measures implemented in The Novelist and t
 
 ### 1. Operating Model
 
-- Electron 45.4.1 desktop app (exact pin, not `^`) with separate `main`, `preload`, and `renderer` processes. Electron 40 is no longer used: it has been unsupported since 1 July 2026.
+- Electron 45.5.0 desktop app (exact pin, not `^`) with separate `main`, `preload`, and `renderer` processes. Electron 40 is no longer used: it has been unsupported since 1 July 2026.
 - Each project lives in a local folder with:
   - `project.db`: main SQLite database;
   - `assets/`: images, exports, attachments, and imported external sources;
@@ -565,8 +565,8 @@ Relevant environment variables:
 6. Ollama can point to non-local hosts through `OLLAMA_HOST`; in that case traffic is not necessarily local.
 7. Unsigned releases can trigger operating-system warnings and do not provide a strong provenance guarantee.
 8. CSP through `meta` does not replace full HTTP headers in possible future network-served scenarios.
-9. Electron 45 does not support macOS 12. The exact `45.4.1` pin and Dependabot's ignore of `electron` majors keep the runtime on 45 until a later milestone.
-10. `minimatch` (Dependabot PR #147) remains vulnerable in development packaging dependencies: `@electron/universal` uses `9.0.9` and `app-builder-lib` uses `10.2.6`; the fix starts at `11.0.1`, outside their ranges. ESLint `10.15.0` instead uses patched `minimatch` `11.0.9`. The November 24, 2026 audit retains the same 6 moderate reports as main before PR #12, with no new ESLint report. The packaging vulnerability remains open. `flatted` is at `3.4.4` and `picomatch` is at `4.0.7`.
+9. Electron 45 does not support macOS 12. The exact `45.5.0` pin and Dependabot's ignore of `electron` majors keep the runtime on 45 until a later milestone.
+10. `minimatch` (Dependabot PR #147) remains vulnerable in development packaging dependencies: `@electron/universal` uses `9.0.9` and `app-builder-lib` uses `10.2.6`; the fix starts at `11.0.1`, outside their ranges. ESLint `10.16.0` instead uses patched `minimatch` `11.0.9`. The November 24, 2026 audit retains the same 6 moderate reports as main before PR #12, with no new ESLint report. The packaging vulnerability remains open. `flatted` is at `3.4.4` and `picomatch` is at `4.0.7`.
 11. `setStoredCodexApiKey` still writes the ciphertext directly. The atomic rewrite applies only to rotation during a read.
 
 ### 16. Recommended Release Checks
