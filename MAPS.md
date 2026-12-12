@@ -8,7 +8,7 @@ Mappa del repository The Novelist.
 
 ## Italiano
 
-Questa mappa descrive la distribuzione dei file principali e le responsabilita dei moduli. E aggiornata alla versione sorgente 6.3.2, con Electron 45.5.0 e dettatura OpenAI e Whisper locale negli editor capitolo e scena.
+Questa mappa descrive la distribuzione dei file principali e le responsabilita dei moduli. E aggiornata alla versione sorgente 6.3.2, con Electron 45.7.0 e dettatura OpenAI e Whisper locale negli editor capitolo e scena.
 
 ### Vista generale
 
@@ -298,7 +298,7 @@ Queste cartelle sono output o dipendenze locali e non sono il punto di ingresso 
 
 ## English
 
-This map describes the main file layout and module responsibilities. It is updated for source version 6.3.2, with Electron 45.5.0 and OpenAI and local Whisper dictation in chapter and scene editors.
+This map describes the main file layout and module responsibilities. It is updated for source version 6.3.2, with Electron 45.7.0 and OpenAI and local Whisper dictation in chapter and scene editors.
 
 ### Overview
 

@@ -277,7 +277,7 @@ Correzioni: 13 `react-hooks/set-state-in-effect` dopo il plugin 7.1.1, e il tipo
 - **Incremento:** nessuno su questa voce. La `6.3.2` e gia nel sorgente dalla PR #31 e non e mai stata taggata.
 - **Scopo:** sostituire le PR Dependabot #32, #33 e #34 applicando gli aggiornamenti sul main attuale, senza merge dei rami Dependabot. Chiudere gli alert #158 (critical) e #170 (high) di `cross-spawn` portandolo a `7.1.2`. Ignorare in Dependabot le major di TypeScript finche `typescript-eslint` non supporta TypeScript 7.1 (PR #28 rimandata). TypeScript resta `6.0.3`.
 - **Nota:** la `6.3.2` include anche le modifiche della PR #31, gia in `main` e mai rilasciate. I tag `milestone/C4` e `v6.3.2`, quando Glauco li autorizzera, copriranno sia quella PR sia questi aggiornamenti.
-- **Modifiche:** TipTap `3.35.0` → `3.35.1` (diretti e transitivi dello starter kit), `docx` `9.16.0` → `9.16.2`, `@playwright/test` `1.65.1` → `1.65.2`, `@types/node` `26.6.6` → `26.6.11`, Vitest e `@vitest/coverage-v8` `5.0.5` → `5.1.2`, Electron pin esatto `45.4.1` → `45.5.0`, ESLint `10.15.0` → `10.16.0`. `cross-spawn` `7.0.6` → `7.1.2` tramite `npm update`, senza `overrides`. In `.github/dependabot.yml`, ignore `version-update:semver-major` per `typescript`.
+- **Modifiche:** TipTap `3.35.0` → `3.35.1` (diretti e transitivi dello starter kit), `docx` `9.16.0` → `9.16.2`, `@playwright/test` `1.65.1` → `1.65.2`, `@types/node` `26.6.6` → `26.6.11`, Vitest e `@vitest/coverage-v8` `5.0.5` → `5.1.2`, Electron pin esatto `45.4.1` → `45.7.0`, ESLint `10.15.0` → `10.16.0`. `cross-spawn` `7.0.6` → `7.1.2` tramite `npm update`, senza `overrides`. In `.github/dependabot.yml`, ignore `version-update:semver-major` per `typescript`.
 
 Criteri di accettazione:
 
@@ -288,9 +288,9 @@ Criteri di accettazione:
 
 Test richiesti: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`. Lo smoke Electron della CI gira su macOS e non e ripetibile su questo ambiente Linux.
 
-Documentazione: `MAPS.md`, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `SECURITY_MODEL.md` e `PLAN.md` allineati al pin Electron `45.5.0` e alla versione sorgente `6.3.2`. Nessun bump di versione.
+Documentazione: `MAPS.md`, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `SECURITY_MODEL.md` e `PLAN.md` allineati al pin Electron `45.7.0` e alla versione sorgente `6.3.2`. Nessun bump di versione.
 
-Decisione release: si. La giustificano Electron `45.5.0`, TipTap e `docx`, che cambiano il runtime, piu le modifiche della PR #31 mai rilasciate. Gli alert di `cross-spawn` riguardano solo lo sviluppo e da soli non giustificherebbero una release. Il tag annotato `milestone/C4`, il tag `v6.3.2` e la GitHub Release si creano solo dopo il si esplicito di Glauco.
+Decisione release: si. La giustificano Electron `45.7.0`, TipTap e `docx`, che cambiano il runtime, piu le modifiche della PR #31 mai rilasciate. Gli alert di `cross-spawn` riguardano solo lo sviluppo e da soli non giustificherebbero una release. Il tag annotato `milestone/C4`, il tag `v6.3.2` e la GitHub Release si creano solo dopo il si esplicito di Glauco.
 
 Workflow: al merge parte solo `ci.yml` (quality ed Electron Smoke, macOS). Pages non parte. Release solo manuale (`workflow_dispatch`). Il push di un tag non avvia nulla.
 
@@ -302,7 +302,7 @@ Workflow: al merge parte solo `ci.yml` (quality ed Electron Smoke, macOS). Pages
 - **Increment:** none on this entry. `6.3.2` is already in the source from PR #31 and has never been tagged.
 - **Goal:** replace Dependabot PRs #32, #33, and #34 by applying the updates on current main, without merging the Dependabot branches. Close cross-spawn alerts #158 (critical) and #170 (high) by moving it to `7.1.2`. Ignore TypeScript major updates in Dependabot until `typescript-eslint` supports TypeScript 7.1 (PR #28 postponed). TypeScript stays at `6.0.3`.
 - **Note:** `6.3.2` also includes the changes from PR #31, already on `main` and never released. When Glauco authorizes them, tags `milestone/C4` and `v6.3.2` will cover both that PR and these updates.
-- **Changes:** TipTap `3.35.0` → `3.35.1` (direct packages and starter-kit transitives), `docx` `9.16.0` → `9.16.2`, `@playwright/test` `1.65.1` → `1.65.2`, `@types/node` `26.6.6` → `26.6.11`, Vitest and `@vitest/coverage-v8` `5.0.5` → `5.1.2`, exact Electron pin `45.4.1` → `45.5.0`, ESLint `10.15.0` → `10.16.0`. `cross-spawn` `7.0.6` → `7.1.2` through `npm update`, with no `overrides`. `.github/dependabot.yml` ignores `version-update:semver-major` for `typescript`.
+- **Changes:** TipTap `3.35.0` → `3.35.1` (direct packages and starter-kit transitives), `docx` `9.16.0` → `9.16.2`, `@playwright/test` `1.65.1` → `1.65.2`, `@types/node` `26.6.6` → `26.6.11`, Vitest and `@vitest/coverage-v8` `5.0.5` → `5.1.2`, exact Electron pin `45.4.1` → `45.7.0`, ESLint `10.15.0` → `10.16.0`. `cross-spawn` `7.0.6` → `7.1.2` through `npm update`, with no `overrides`. `.github/dependabot.yml` ignores `version-update:semver-major` for `typescript`.
 
 Acceptance criteria:
 
@@ -313,9 +313,9 @@ Acceptance criteria:
 
 Required tests: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:e2e`. The CI Electron smoke runs on macOS and cannot be repeated in this Linux environment.
 
-Documentation: `MAPS.md`, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `SECURITY_MODEL.md`, and `PLAN.md` aligned to the Electron `45.5.0` pin and source version `6.3.2`. No version bump.
+Documentation: `MAPS.md`, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `SECURITY_MODEL.md`, and `PLAN.md` aligned to the Electron `45.7.0` pin and source version `6.3.2`. No version bump.
 
-Release decision: yes. Electron `45.5.0`, TipTap, and `docx` change the runtime, and so do the still unreleased changes from PR #31. The `cross-spawn` alerts are development-only and would not justify a release by themselves. The annotated tag `milestone/C4`, tag `v6.3.2`, and the GitHub Release wait for Glauco's explicit yes.
+Release decision: yes. Electron `45.7.0`, TipTap, and `docx` change the runtime, and so do the still unreleased changes from PR #31. The `cross-spawn` alerts are development-only and would not justify a release by themselves. The annotated tag `milestone/C4`, tag `v6.3.2`, and the GitHub Release wait for Glauco's explicit yes.
 
 Workflows: merge starts only `ci.yml` (quality and Electron Smoke, macOS). Pages does not run. Release is manual only (`workflow_dispatch`). Pushing a tag starts nothing.
 

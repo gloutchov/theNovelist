@@ -83,7 +83,7 @@ Funzionalità secondarie:
 
 ### Download, firma e checksum
 
-The Novelist e nato come programma personale ed e poi stato pubblicato come progetto open source con licenza Apache 2.0. Le build pubblicate non sono firmate con certificati Apple o Windows. Dalla versione sorgente 6.3.0 l'app usa Electron 45: su macOS serve macOS 13 o successivo. Il pin attuale e 45.5.0. Windows resta supportato come prima.
+The Novelist e nato come programma personale ed e poi stato pubblicato come progetto open source con licenza Apache 2.0. Le build pubblicate non sono firmate con certificati Apple o Windows. Dalla versione sorgente 6.3.0 l'app usa Electron 45: su macOS serve macOS 13 o successivo. Il pin attuale e 45.7.0. Windows resta supportato come prima.
 
 Questo significa che:
 
