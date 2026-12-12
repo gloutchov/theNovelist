@@ -328,7 +328,7 @@ Workflows: merge starts `ci.yml` (quality and Electron Smoke, macOS) and can als
 - [ ] Revisioni di Vesta (qualita e sicurezza) e di Vulcano (tecnica).
 - [ ] Documentazione IT/EN allineata: README, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `MAPS.md`, `SECURITY_MODEL.md`, `PLAN.md`.
 - [ ] Versione sorgente `6.3.2` allineata nei punti canonici. Nessun bump.
-- [ ] Prova manuale sul PC Windows 11 di Glauco, senza privilegi di amministratore: `npm ci`, `npm run test:e2e:install`, `npm run test:e2e`, `npm run pack` e `npm run dist:win`, se possibile in un percorso con spazi. Liste TipTap 3.35.1: "Dr." e "Ms." non diventano elenchi numerati. Export DOCX di un capitolo.
+- [ ] Prova manuale sul PC Windows 11 di Glauco, senza privilegi di amministratore, rimandata a dopo la release per decisione di Glauco (lunedi 14/12/2026; la nota e nel README). Resta da spuntare dopo quella prova: `npm ci`, `npm run test:e2e:install`, `npm run test:e2e`, `npm run pack` e `npm run dist:win`, se possibile in un percorso con spazi. Liste TipTap 3.35.1: "Dr." e "Ms." non diventano elenchi numerati. Export DOCX di un capitolo.
 - [ ] Approvazione di Glauco. Prima del merge, rinomina della voce da M4 a C4, con riepilogo, verifiche, limiti residui, versione `6.3.2` e tag di checkpoint `milestone/C4`.
 - [ ] Merge su `main` eseguito da Glauco e push di `main` verificato.
 - [ ] Tag annotati `milestone/C4` e `v6.3.2` creati dopo il merge, solo con il si esplicito di Glauco, e puntati al commit atteso.
@@ -345,7 +345,7 @@ Workflows: merge starts `ci.yml` (quality and Electron Smoke, macOS) and can als
 - [ ] Reviews by Vesta (quality and security) and Vulcano (technical).
 - [ ] IT/EN documentation aligned: README, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `MAPS.md`, `SECURITY_MODEL.md`, `PLAN.md`.
 - [ ] Source version `6.3.2` aligned in the canonical places. No bump.
-- [ ] Manual check on Glauco's Windows 11 PC, without administrator rights: `npm ci`, `npm run test:e2e:install`, `npm run test:e2e`, `npm run pack`, and `npm run dist:win`, in a path with spaces if possible. TipTap 3.35.1 lists: "Dr." and "Ms." do not become numbered lists. DOCX export of one chapter.
+- [ ] Manual check on Glauco's Windows 11 PC, without administrator rights, deferred until after the release by Glauco's decision (Monday 14/12/2026; the note is in the README). It stays unchecked until that check: `npm ci`, `npm run test:e2e:install`, `npm run test:e2e`, `npm run pack`, and `npm run dist:win`, in a path with spaces if possible. TipTap 3.35.1 lists: "Dr." and "Ms." do not become numbered lists. DOCX export of one chapter.
 - [ ] Glauco's approval. Before the merge, rename the entry from M4 to C4, with the summary, checks, residual limits, version `6.3.2`, and checkpoint tag `milestone/C4`.
 - [ ] Merge into `main` done by Glauco, and the push of `main` verified.
 - [ ] Annotated tags `milestone/C4` and `v6.3.2` created after the merge, only with Glauco's explicit yes, and pointing at the expected commit.
