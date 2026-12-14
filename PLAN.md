@@ -1,6 +1,6 @@
 # Piano di sviluppo: dettatura negli editor
 
-Al 14 dicembre 2026, C4 e integrata in `main` e pubblicata come [GitHub Release `v6.3.2`](https://github.com/gloutchov/theNovelist/releases/tag/v6.3.2). Il progettista ha completato la prova Windows 11 prevista da C4 e confermato la dettatura con microfono fisico nell'app installata. La voce P1 registra l'esito e le verifiche di dettatura ancora da documentare.
+Il 14 dicembre 2026 il progettista ha approvato il rilascio della patch `v6.3.3`. Per C4, pubblicata come [GitHub Release `v6.3.2`](https://github.com/gloutchov/theNovelist/releases/tag/v6.3.2), ha completato la prova Windows 11 e confermato la dettatura con microfono fisico nell'app installata. La voce P1 registra l'esito e le verifiche di dettatura ancora da documentare.
 
 C1 e stata pubblicata come tag `v6.1.0`. C2, C3 e la patch 6.3.1 sono state pubblicate come tag e GitHub Release `v6.2.0`, `v6.3.0` e `v6.3.1`.
 
@@ -352,6 +352,22 @@ Workflows: merge starts `ci.yml` (quality and Electron Smoke, macOS) and can als
 - [x] Branch `patch/6.3.2-deps` removed on GitHub.
 - [ ] Re-read cross-spawn alerts #158 and #170 after the merge. Residual security limits (`tar`, minimatch #171) stay documented.
 - [ ] Local temporary files removed only after Glauco's explicit confirmation.
+
+## Patch 6.3.3 - Aggiornamento TipTap
+
+### Italiano
+
+- **Versione e tag:** `6.3.2` → `6.3.3` (`+0.0.1`), tag annotato `v6.3.3`, branch `patch/6.3.3-tiptap` da `main` `dd956ad`.
+- **Contenuto:** TipTap `3.35.2` (PR #38), `globals` `17.15.0` e Prettier `3.10.2` (PR #37). Le versioni del manifest, del lockfile, del README e della mappa sono allineate alla patch.
+- **Verifiche:** su Windows sono passati build, typecheck, lint (21 avvisi preesistenti), 121 unit test (2 Whisper con fixture esterne saltati) e tutti i 46 E2E Chromium. Il test «Sostituisci tutto» e passato in 12 esecuzioni mirate. Il job macOS che aveva fallito e passato alla riesecuzione e la CI di `main` dopo la PR #38 e verde.
+- **Rilascio:** approvato il 14 dicembre 2026. Dopo la CI del commit di rilascio, usare il workflow manuale `Release` per generare i pacchetti macOS arm64 e Windows x64, pubblicare gli asset e confrontare `SHA256SUMS.txt` con i digest pubblicati.
+
+### English
+
+- **Version and tag:** `6.3.2` → `6.3.3` (`+0.0.1`), annotated tag `v6.3.3`, branch `patch/6.3.3-tiptap` from `main` at `dd956ad`.
+- **Changes:** TipTap `3.35.2` (PR #38), `globals` `17.15.0` and Prettier `3.10.2` (PR #37). The manifest, lockfile, README, and repository map reflect the patch version.
+- **Validation:** on Windows, the build, typecheck, lint (21 existing warnings), 121 unit tests (2 Whisper tests requiring external fixtures skipped), and all 46 Chromium E2E tests passed. The Find and Replace test passed in 12 targeted runs. The failed macOS job passed when rerun, and CI passed on `main` after PR #38 was merged.
+- **Release:** approved on 14 December 2026. After CI passes on the release commit, use the manual `Release` workflow to build macOS arm64 and Windows x64 packages, publish the assets, and compare `SHA256SUMS.txt` with the published digests.
 
 ## P1 - Verifica della dettatura con microfono fisico su Windows
 

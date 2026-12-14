@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Versione sorgente / Source version:</strong> 6.3.2<br />
+  <strong>Versione sorgente / Source version:</strong> 6.3.3<br />
   <strong>Piattaforme / Platforms:</strong> macOS, Windows<br />
   <strong>Licenza / License:</strong> Apache 2.0<br />
   <strong>Sito / Website:</strong> <a href="https://thenovelist.glaucosilvestri.it/">thenovelist.glaucosilvestri.it</a>
@@ -25,7 +25,9 @@ L'app nasce come progetto personale realizzato con assistenza AI. Il codice e op
 
 ### Download e distribuzione
 
-La versione sorgente e 6.3.2. Scarica [l'ultima release pubblicata su GitHub](https://github.com/gloutchov/theNovelist/releases/latest), con distributivi e checksum SHA-256.
+La versione sorgente e 6.3.3. Scarica [l'ultima release pubblicata su GitHub](https://github.com/gloutchov/theNovelist/releases/latest), con distributivi e checksum SHA-256.
+
+La 6.3.3 aggiorna TipTap alla 3.35.2 e gli strumenti di sviluppo `globals` e Prettier. Su Windows sono passati tutti i 46 test Chromium e 12 esecuzioni consecutive del test «Sostituisci tutto». La CI macOS e passata dopo l'integrazione degli aggiornamenti.
 
 Le verifiche della 6.3.2 includono la CI su macOS (`quality` ed Electron smoke) e i test su Linux (lint, typecheck, test unitari, e2e e smoke Electron). Il 14 dicembre 2026 il progettista ha confermato su Windows 11 l'esito positivo dei comandi npm previsti, la creazione dell'installer e della build portatile e l'installazione dell'app. In un progetto nuovo ha verificato l'editor con abbreviazioni e caporali, l'esportazione DOCX di un capitolo e la dettatura con OpenAI e Whisper locale.
 
@@ -136,7 +138,9 @@ The app started as a personal project built with AI assistance. The code is open
 
 ### Download and Distribution
 
-The source version is 6.3.2. Download [the latest published GitHub release](https://github.com/gloutchov/theNovelist/releases/latest), including distributables and SHA-256 checksums.
+The source version is 6.3.3. Download [the latest published GitHub release](https://github.com/gloutchov/theNovelist/releases/latest), including distributables and SHA-256 checksums.
+
+Version 6.3.3 updates TipTap to 3.35.2 and updates the development tools `globals` and Prettier. On Windows, all 46 Chromium tests passed, and Find and Replace passed in 12 consecutive targeted runs. macOS CI passed after the dependency updates were merged.
 
 Version 6.3.2 was checked in CI on macOS (`quality` and Electron smoke) and tested on Linux (lint, typecheck, unit tests, e2e, and Electron smoke). On 14 December 2026, the project owner confirmed that the planned npm commands passed on Windows 11, both the installer and portable build were produced, and the installer ran successfully. In a new project, they checked abbreviations and guillemets in the editor, chapter DOCX export, and dictation with OpenAI and local Whisper.
 
