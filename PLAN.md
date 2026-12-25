@@ -425,6 +425,22 @@ Patch di sola configurazione, in revisione: versione sorgente invariata (`6.3.3`
 - **Criteria:** manual-only trigger, tag input, packages, checksums, artifacts and publishing unchanged; no changes to code, dependencies, other workflows or app version.
 - **Checks:** YAML parsing without duplicate keys and structural comparison with the previous workflow (except for permissions, credentials and pins); verification of the five upstream tags via GitHub and Bash syntax checks for the three sections. Ordinary PR CI does not run Release; a real publication test is deferred until the next approved release. No manual Release dispatch for this patch.
 
+## Patch 2026-12-25 - Aggiornamenti compatibili minimatch e semver (DEP-01)
+
+### Italiano
+
+- **Stato:** in revisione; branch `penelope/dep-01-minimatch-semver-2026-12-25` da `main` al commit `9cc04d8d`. Versione sorgente 6.3.3 invariata, nessun tag o release.
+- **Scopo:** `npm update minimatch semver --package-lock-only --ignore-scripts` sul registry npm ufficiale. Minimo intervento compatibile con i range esistenti: tre copie `minimatch` 11.0.9/11.0.10 → 11.0.23; tre `brace-expansion` → 5.1.6 e `@isaacs/nonrecursive-glob-match` → 1.1.11 richiesti dal nuovo minimatch; `semver` di simple-update-notifier 7.7.4 → 7.8.6. Otto voci lockfile, tutte dev; manifest, runtime, Node e workflow invariati.
+- **Limiti:** restano `minimatch` 9.0.9/10.2.6 nel packaging e `semver` 7.7.4 di app-builder-lib, fuori dal range della correzione. Nessun override o aggiornamento major senza verifica di packaging nativo; `tar` 7.5.23 fuori da questa patch. Audit baseline/candidato: 7 moderate + 1 high entrambi, ma tre nodi vulnerabili in meno; audit `--omit=dev`: 0 in entrambi. Vedi SECURITY_MODEL.md. Gli alert GitHub specifici del repository non sono stati riletti.
+- **Verifiche:** Node 24.24.0, npm 11.21.3 in ambiente Linux isolato; `npm ci --ignore-scripts` (564 pacchetti), `npm ls minimatch semver --all` senza errori, smoke ESLint/TypeScript e risoluzione reale delle versioni; lint (0 errori/21 warning), typecheck, build e unit test (121 passati, 2 saltati) superati sul codice del main esatto con il lockfile candidato. `git diff --check` OK. E2E/smoke Electron affidati alla CI ordinaria; non collaudati packaging/installazione Windows/macOS. Nessun avvio Release.
+
+### English
+
+- **Status:** under review; branch `penelope/dep-01-minimatch-semver-2026-12-25` from `main` at commit `9cc04d8d`. Unchanged source version 6.3.3, no tag or release.
+- **Goal:** `npm update minimatch semver --package-lock-only --ignore-scripts` against the official npm registry. Compatible in-range update: three `minimatch` copies 11.0.9/11.0.10 → 11.0.23; three `brace-expansion` copies → 5.1.6 and `@isaacs/nonrecursive-glob-match` → 1.1.11 required by the new minimatch; simple-update-notifier's `semver` 7.7.4 → 7.8.6. Eight lockfile entries, all dev; manifest, runtime, Node and workflows unchanged.
+- **Limits:** packaging `minimatch` 9.0.9/10.2.6 and app-builder-lib's `semver` 7.7.4 remain outside the fix range. No overrides or major updates without native packaging verification; `tar` 7.5.23 outside this patch. Baseline/candidate audit: 7 moderate + 1 high each, but three fewer vulnerable nodes; `--omit=dev` audit: 0 in both. See SECURITY_MODEL.md. Repository-specific GitHub alerts were not re-read.
+- **Checks:** isolated Linux with Node 24.24.0, npm 11.21.3; `npm ci --ignore-scripts` (564 packages), `npm ls minimatch semver --all` without errors, ESLint/TypeScript smoke and actual dependency resolution; lint (0 errors/21 warnings), typecheck, build and unit tests (121 passed, 2 skipped) passed on exact main source with candidate lockfile. `git diff --check` OK. E2E/Electron smoke left to ordinary CI; Windows/macOS packaging and installation not tested. No Release dispatch.
+
 ## Checklist di chiusura per ogni milestone
 
 - [ ] Branch dedicato creato dalla baseline prevista; worktree e identita Git/GitHub verificati.
