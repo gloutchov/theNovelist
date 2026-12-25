@@ -407,6 +407,24 @@ Patch di sola configurazione. Versione sorgente invariata (`6.2.0`). Nessun tag 
 - **Files:** `.github/dependabot.yml`. Monthly schedule at 08:00 Europe/Rome. npm groups `electron`, `runtime-minor-patch`, `dev-minor-patch`, and `security`; a single `github-actions` group.
 - **Local checks:** `npm run lint` (0 errors, 22 pre-existing warnings), `npm run typecheck`, and `npm test` (118 passed, 2 Whisper smoke tests already skipped). E2E, build, and Electron smoke were not run: the patch does not touch code, IPC, or layout.
 
+## Patch 2026-12-25 - Hardening del workflow Release
+
+Patch di sola configurazione, in revisione: versione sorgente invariata (`6.3.3`), nessun tag e nessuna release.
+
+### Italiano
+
+- **Branch:** `penelope/release-hardening-2026-12-25` da `main` al commit `c90c9783`.
+- **Scopo:** limitare i permessi di `GITHUB_TOKEN` ai singoli job di Release; build macOS/Windows con `contents: read`, checkout senza credenziali persistenti, pubblicazione con `contents: write`. Fissare ogni Action a uno SHA completo corrispondente al tag upstream esistente, senza aggiornare versioni.
+- **Criteri:** trigger solo manuale, input per tag, pacchetti, checksum, artifact e pubblicazione invariati; nessun cambiamento a codice, dipendenze, altri workflow o versione dell'app.
+- **Verifiche:** parsing YAML senza chiavi duplicate e confronto strutturale con il workflow precedente (fatta eccezione per permessi, credenziali e pin); verifica dei cinque tag upstream via GitHub e sintassi Bash delle tre sezioni. La CI ordinaria della PR non esegue Release; il collaudo di pubblicazione reale e rimandato al prossimo rilascio approvato. Nessun avvio manuale di Release per questa patch.
+
+### English
+
+- **Branch:** `penelope/release-hardening-2026-12-25` from `main` at commit `c90c9783`.
+- **Goal:** restrict Release `GITHUB_TOKEN` permissions to individual jobs; macOS/Windows builds with `contents: read`, checkout without persistent credentials, publishing with `contents: write`. Pin every Action to the full commit SHA for its existing upstream tag without upgrading versions.
+- **Criteria:** manual-only trigger, tag input, packages, checksums, artifacts and publishing unchanged; no changes to code, dependencies, other workflows or app version.
+- **Checks:** YAML parsing without duplicate keys and structural comparison with the previous workflow (except for permissions, credentials and pins); verification of the five upstream tags via GitHub and Bash syntax checks for the three sections. Ordinary PR CI does not run Release; a real publication test is deferred until the next approved release. No manual Release dispatch for this patch.
+
 ## Checklist di chiusura per ogni milestone
 
 - [ ] Branch dedicato creato dalla baseline prevista; worktree e identita Git/GitHub verificati.
