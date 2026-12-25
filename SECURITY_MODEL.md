@@ -240,6 +240,8 @@ Riferimenti:
 - Revisioni applicative per capitoli, scene, personaggi e location, con snapshot JSON e testo indicizzato per consultazione/ripristino.
 - Packaging e test ricostruiscono `better-sqlite3` per il runtime corretto, riducendo mismatch ABI tra Node locale ed Electron.
 - Il workflow Release scarica gli artifact con `actions/download-artifact` v8: un digest diverso da quello atteso interrompe il workflow, prima della pubblicazione. I checksum SHA-256 distribuiti restano un controllo separato; le build restano non firmate.
+- In `.github/workflows/release.yml`, `permissions: {}` disabilita i permessi predefiniti del `GITHUB_TOKEN` del workflow. I job di build macOS e Windows dichiarano solo `contents: read` e il checkout non conserva le credenziali Git (`persist-credentials: false`); il solo job `publish` dichiara `contents: write` per gestire gli asset e la GitHub Release. Il trasferimento degli artifact fra job dello stesso run non richiede un token con permessi di scrittura sul repository.
+- Tutte le GitHub Actions di Release sono fissate allo SHA completo del commit corrispondente al tag upstream, indicato nel commento. Gli aggiornamenti devono essere verificati prima del cambio dello SHA. Queste misure riducono la superficie di scrittura e il rischio di tag mutabili, ma non rendono attendibili dipendenze o artifact non verificati.
 
 Riferimenti:
 
@@ -529,6 +531,8 @@ References:
 - Application revisions for chapters, scenes, characters, and locations, with JSON snapshots and indexed text for review/restore.
 - Packaging and tests rebuild `better-sqlite3` for the correct runtime, reducing ABI mismatch between local Node and Electron.
 - The Release workflow downloads artifacts with `actions/download-artifact` v8: a digest mismatch stops the workflow before publication. Distributed SHA-256 checksums remain a separate check; builds remain unsigned.
+- In `.github/workflows/release.yml`, `permissions: {}` disables default workflow `GITHUB_TOKEN` permissions. macOS and Windows build jobs declare only `contents: read` and checkout does not persist Git credentials (`persist-credentials: false`); only the `publish` job declares `contents: write` to manage assets and the GitHub Release. Transferring artifacts between jobs of the same run requires no token with write access to the repository.
+- All Release GitHub Actions are pinned to the full commit SHA corresponding to the upstream tag, recorded in a comment. Updates must be reviewed before changing the SHA. These measures reduce write access and mutable-tag risk, but do not establish trust in unverified dependencies or artifacts.
 
 References:
 
