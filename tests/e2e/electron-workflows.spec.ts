@@ -1,8 +1,9 @@
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { _electron as electron, type ElectronApplication } from 'playwright';
+import JSZip from 'jszip';
 
 const tempDirs: string[] = [];
 
@@ -26,17 +27,28 @@ async function launchBuiltElectronApp(
   envOverrides: NodeJS.ProcessEnv = {},
 ): Promise<{ app: ElectronApplication; window: Page }> {
   const entryPath = path.join(process.cwd(), 'out/main/index.js');
+  const executablePath = process.env['NOVELIST_TEST_PACKAGED_APP'];
+  const profile = await realpath(await createTempProjectRoot('novelist-electron-profile-'));
   const app = await electron.launch({
-    args: [entryPath],
+    ...(executablePath ? { executablePath } : {}),
+    args: [...(executablePath ? [] : [entryPath]), `--user-data-dir=${profile}`],
     env: {
       ...process.env,
       ...envOverrides,
+      OPENAI_API_KEY: '',
       ELECTRON_DISABLE_SECURITY_WARNINGS: 'true',
     },
   });
-  const window = app.windows()[0] ?? (await app.waitForEvent('window'));
-  await window.waitForLoadState('domcontentloaded');
-  return { app, window };
+  try {
+    const actualProfile = await app.evaluate(({ app }) => app.getPath('userData'));
+    expect(await realpath(actualProfile)).toBe(profile);
+    const window = app.windows()[0] ?? (await app.waitForEvent('window'));
+    await window.waitForLoadState('domcontentloaded');
+    return { app, window };
+  } catch (error) {
+    await app.close();
+    throw error;
+  }
 }
 
 async function createProjectFromUi(window: Page, rootPath: string, name: string): Promise<void> {
@@ -160,7 +172,25 @@ test.describe('electron real e2e workflows', () => {
       const editorContent = window.locator('.novelist-editor-content');
       await editorContent.click({ position: { x: 24, y: 18 } });
       await editorContent.pressSequentially('Questo testo viene scritto su DB reale');
+      await editorContent.press('End');
+      await editorContent.press('Enter');
+      await editorContent.press('ControlOrMeta+B');
+      await editorContent.pressSequentially('Testo in grassetto');
+      await editorContent.press('ControlOrMeta+B');
       await window.getByRole('button', { name: 'Salva', exact: true }).click();
+      const docxPath = path.join(rootPath, 'chapter-test.docx');
+      await app.evaluate(({ dialog }, filePath) => {
+        dialog.showSaveDialog = async () => ({ canceled: false, filePath });
+      }, docxPath);
+      await window.getByRole('button', { name: 'Esporta DOCX', exact: true }).click();
+      await expect.poll(async () => {
+        try {
+          const zip = await JSZip.loadAsync(await readFile(docxPath));
+          return await zip.file('word/document.xml')?.async('string') ?? '';
+        } catch {
+          return '';
+        }
+      }, { timeout: 10_000 }).toMatch(/<w:r>(?:(?!<\/w:r>)[\s\S])*<w:b(?:\s|\/|>)(?:(?!<\/w:r>)[\s\S])*Testo in grassetto/);
       await window.getByRole('button', { name: 'Chiudi', exact: true }).click();
       await expect(window.getByRole('heading', { name: 'Editor Capitolo' })).toBeHidden();
 
@@ -180,6 +210,8 @@ test.describe('electron real e2e workflows', () => {
       );
       expect(documentRow).toBeDefined();
       expect(documentRow?.contentJson ?? '').toContain('Questo testo viene scritto su DB reale');
+      expect(documentRow?.contentJson ?? '').toContain('Testo in grassetto');
+      expect(documentRow?.contentJson ?? '').toContain('"type":"bold"');
       expect(documentRow?.wordCount ?? 0).toBeGreaterThan(0);
     } finally {
       await app.close();

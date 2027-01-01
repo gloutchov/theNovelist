@@ -1,29 +1,44 @@
 import path from 'node:path';
+import { mkdtemp, realpath, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { expect, test, type Page } from '@playwright/test';
 import { _electron as electron, type ElectronApplication } from 'playwright';
 
 async function launchBuiltElectronApp(
   envOverrides: NodeJS.ProcessEnv = {},
-): Promise<{ app: ElectronApplication; window: Page }> {
+): Promise<{ app: ElectronApplication; window: Page; profile: string }> {
   const entryPath = path.join(process.cwd(), 'out/main/index.js');
-  const app = await electron.launch({
-    args: [entryPath],
-    env: {
-      ...process.env,
-      ...envOverrides,
-      ELECTRON_DISABLE_SECURITY_WARNINGS: 'true',
-    },
-  });
-  const window = app.windows()[0] ?? (await app.waitForEvent('window'));
-  await window.waitForLoadState('domcontentloaded');
-  return { app, window };
+  const executablePath = process.env['NOVELIST_TEST_PACKAGED_APP'];
+  const profile = await realpath(await mkdtemp(path.join(tmpdir(), 'novelist-electron-smoke-')));
+  let app: ElectronApplication | undefined;
+  try {
+    app = await electron.launch({
+      ...(executablePath ? { executablePath } : {}),
+      args: [...(executablePath ? [] : [entryPath]), `--user-data-dir=${profile}`],
+      env: {
+        ...process.env,
+        ...envOverrides,
+        OPENAI_API_KEY: '',
+        ELECTRON_DISABLE_SECURITY_WARNINGS: 'true',
+      },
+    });
+    const actualProfile = await app.evaluate(({ app }) => app.getPath('userData'));
+    expect(await realpath(actualProfile)).toBe(profile);
+    const window = app.windows()[0] ?? (await app.waitForEvent('window'));
+    await window.waitForLoadState('domcontentloaded');
+    return { app, window, profile };
+  } catch (error) {
+    await app?.close();
+    await rm(profile, { recursive: true, force: true });
+    throw error;
+  }
 }
 
 test.describe('electron packaged smoke', () => {
   test.setTimeout(120_000);
 
   test('opens Info menu without closing the app', async () => {
-    const { app, window } = await launchBuiltElectronApp();
+    const { app, window, profile } = await launchBuiltElectronApp();
 
     try {
       await expect(window.getByRole('heading', { name: 'The Novelist' })).toBeVisible();
@@ -58,7 +73,11 @@ test.describe('electron packaged smoke', () => {
       );
       expect(result.openWindowCount).toBeGreaterThan(0);
     } finally {
-      await app.close();
+      try {
+        await app.close();
+      } finally {
+        await rm(profile, { recursive: true, force: true });
+      }
     }
   });
 });
