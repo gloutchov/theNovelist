@@ -12,7 +12,7 @@ Questo documento riepiloga le misure di sicurezza implementate in The Novelist e
 
 ### 1. Modello operativo
 
-- App desktop Electron 45.7.0 (pin esatto, non `^`) con processi separati `main`, `preload` e `renderer`. Electron 40 non è più usato: era fuori supporto dal 1 luglio 2026.
+- App desktop Electron 45.8.2 (pin esatto, non `^`) con processi separati `main`, `preload` e `renderer`. Electron 40 non è più usato: era fuori supporto dal 1 luglio 2026.
 - Ogni progetto vive in una cartella locale con:
   - `project.db`: database SQLite principale;
   - `assets/`: immagini, export, allegati e fonti esterne importate;
@@ -278,8 +278,9 @@ Variabili ambiente rilevanti:
 6. Ollama può puntare a host non locali tramite `OLLAMA_HOST`; in quel caso il traffico non è necessariamente locale.
 7. Le release non firmate possono generare warning di sistema operativo e non offrono garanzia forte di provenienza.
 8. La CSP via `meta` non sostituisce header HTTP completi in eventuali scenari futuri serviti via rete.
-9. Electron 45 non supporta macOS 12. Il pin esatto `45.7.0` e l'ignore Dependabot delle major di `electron` tengono il runtime sulla 45 fino a una milestone successiva.
+9. Electron 45 non supporta macOS 12. Il pin esatto `45.8.2` e l'ignore Dependabot delle major di `electron` tengono il runtime sulla 45 fino a una milestone successiva.
 10. Audit npm del 25 dicembre 2026: le due copie `minimatch` 11.0.9 (ESLint e `@eslint/config-array`, [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w)) e quella 11.0.10 di `@typescript-eslint/typescript-estree` sono aggiornate entro i range a 11.0.23; `simple-update-notifier` usa ora `semver` 7.8.6 ([GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)). Restano le copie di sviluppo di packaging `minimatch` 9.0.9 (`@electron/universal`) e 10.2.6 (`app-builder-lib`, [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4)), oltre a `semver` 7.7.4 di `app-builder-lib` (range `~7.7.3`). Non si forzano major o range incompatibili senza verifica di packaging nativo. `tar` 7.5.23 (high) rimane fuori da questa patch. L'audit completo resta a 7 moderate e 1 high, ma elimina tre nodi vulnerabili; quello `--omit=dev` non segnala vulnerabilita note, senza garanzia di assenza di altri problemi. Nessun aggiornamento runtime.
+   Aggiornamento M5 (1 gennaio 2027, candidato 6.3.4): la rilevazione del 25 dicembre è storica. L'audit npm di partenza conta 10 nodi segnalati (3 alti, 7 medi); dopo le tre PR compatibili #43–45 resta a 9; con gli override mirati `tar` 8.2.2, `minimatch` 11.0.31, `semver` 7.8.6 (solo major 7 interessata), `js-yaml` 4.3.3 e `node-gyp` 13.2.0 l'audit completo restituisce zero. `ws` 8.23.4 risolve anche le segnalazioni runtime osservate. `node-gyp` 12 non è compatibile con l'API di `tar` 8: l'aggiornamento di sviluppo richiede Node `^22.22.2 || ^24.15.0 || >=26.0.0` per build da sorgente, non per l'app distribuita. Installazione da lockfile con cache header vuota e rebuild SQLite per Node ed Electron riusciti su macOS; Windows nativo resta da verificare. Test Electron con profili temporanei verificati, chiave OpenAI vuota e progetti sintetici; il download del runtime è serializzato prima dei test concorrenti. Nessuna garanzia di assenza di altri problemi; gli alert specifici di GitHub vanno verificati separatamente. Le major XYFlow e plugin React/Vite restano escluse.
 11. `setStoredCodexApiKey` scrive ancora il file cifrato in modo diretto. La riscrittura atomica vale solo per la rotazione in lettura.
 
 ### 16. Verifiche consigliate prima di release
@@ -303,7 +304,7 @@ This document summarizes the security measures implemented in The Novelist and t
 
 ### 1. Operating Model
 
-- Electron 45.7.0 desktop app (exact pin, not `^`) with separate `main`, `preload`, and `renderer` processes. Electron 40 is no longer used: it has been unsupported since 1 July 2026.
+- Electron 45.8.2 desktop app (exact pin, not `^`) with separate `main`, `preload`, and `renderer` processes. Electron 40 is no longer used: it has been unsupported since 1 July 2026.
 - Each project lives in a local folder with:
   - `project.db`: main SQLite database;
   - `assets/`: images, exports, attachments, and imported external sources;
@@ -569,8 +570,9 @@ Relevant environment variables:
 6. Ollama can point to non-local hosts through `OLLAMA_HOST`; in that case traffic is not necessarily local.
 7. Unsigned releases can trigger operating-system warnings and do not provide a strong provenance guarantee.
 8. CSP through `meta` does not replace full HTTP headers in possible future network-served scenarios.
-9. Electron 45 does not support macOS 12. The exact `45.7.0` pin and Dependabot's ignore of `electron` majors keep the runtime on 45 until a later milestone.
+9. Electron 45 does not support macOS 12. The exact `45.8.2` pin and Dependabot's ignore of `electron` majors keep the runtime on 45 until a later milestone.
 10. npm audit on 25 December 2026: the two `minimatch` 11.0.9 copies (ESLint and `@eslint/config-array`, [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w)) and the `@typescript-eslint/typescript-estree` 11.0.10 copy are updated in range to 11.0.23; `simple-update-notifier` now uses `semver` 7.8.6 ([GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)). Remaining packaging development copies are `minimatch` 9.0.9 (`@electron/universal`) and 10.2.6 (`app-builder-lib`, [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4)), plus `app-builder-lib`'s `semver` 7.7.4 (range `~7.7.3`). Incompatible major/range overrides are avoided without native packaging verification. `tar` 7.5.23 (high) remains outside this patch. The full audit still reports 7 moderate and 1 high but removes three vulnerable nodes; `--omit=dev` reports no known vulnerabilities, not a guarantee of absence of other issues. No runtime updates.
+   M5 update (1 January 2027, candidate 6.3.4): the 25 December findings are historical. The baseline npm audit reports 10 affected dependency nodes (3 high, 7 moderate); the three compatible PRs #43–45 reduce this to 9; targeted overrides `tar` 8.2.2, `minimatch` 11.0.31, `semver` 7.8.6 (affected major 7 only), `js-yaml` 4.3.3, and `node-gyp` 13.2.0 result in a full audit of zero. `ws` 8.23.4 also resolves the observed runtime advisories. `node-gyp` 12 is incompatible with the `tar` 8 API: the build-tool update requires Node `^22.22.2 || ^24.15.0 || >=26.0.0` for source builds, not for the distributed app. A lockfile install with an empty header cache and SQLite rebuilds for Node and Electron succeeded on macOS; native Windows remains to be verified. Electron tests use verified temporary profiles, an empty OpenAI key and synthetic projects; runtime download is serialized before concurrent tests. This is not a guarantee of absence of other issues; GitHub-specific alerts require separate verification. The XYFlow and React/Vite plugin majors remain excluded.
 11. `setStoredCodexApiKey` still writes the ciphertext directly. The atomic rewrite applies only to rotation during a read.
 
 ### 16. Recommended Release Checks

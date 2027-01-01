@@ -78,6 +78,8 @@ npm run test:e2e:install
 
 Dopo test Electron o packaging, se devi eseguire unit test o tool Node, assicurati che sia stato eseguito `npm run rebuild:node-native`.
 
+Per la compilazione da sorgente, `node-gyp` 13.2.0 richiede Node `^22.22.2 || ^24.15.0 || >=26.0.0`. L'override e circoscritto alla toolchain nativa compatibile con `tar` 8; non modifica Electron o i requisiti dell'app installata. `npm run ensure:electron` risolve/scarica il runtime una sola volta prima dei test concorrenti, evitando estrazioni simultanee su una nuova installazione.
+
 ## Test e2e
 
 Suite browser:
@@ -113,6 +115,7 @@ Non usare direttamente `npm run test:e2e:electron:run` se non hai gia rebuildato
 - Per scorciatoie cross-platform usa `ControlOrMeta+A`, non `Meta+A`.
 - Nei test React Flow, quando il doppio click reale e flaky, preferisci `dispatchEvent('dblclick')` se il test sta verificando il comportamento del handler, non il gesto fisico.
 - Nei test Electron evita dipendenze da CLI esterne come `sqlite3`; preferisci verifiche via IPC/API dell'app o helper interni gia disponibili.
+- I test Electron usano un profilo temporaneo esplicito, verificano `app.getPath('userData')` e non usano le credenziali reali. Con `NOVELIST_TEST_PACKAGED_APP` impostato al percorso dell'eseguibile della build isolata, `npm run test:e2e:electron:run` esegue smoke e flussi SQLite/DOCX anche sul pacchetto; le fixture Whisper rimangono opzionali.
 - Per fake provider AI nei test, usa helper IPC/API locali e isola eventuale stato applicativo temporaneo.
 
 ## UI e frontend

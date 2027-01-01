@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Versione sorgente / Source version:</strong> 6.3.3<br />
+  <strong>Versione sorgente / Source version:</strong> 6.3.4<br />
   <strong>Piattaforme / Platforms:</strong> macOS, Windows<br />
   <strong>Licenza / License:</strong> Apache 2.0<br />
   <strong>Sito / Website:</strong> <a href="https://thenovelist.glaucosilvestri.it/">thenovelist.glaucosilvestri.it</a>
@@ -25,9 +25,9 @@ L'app nasce come progetto personale realizzato con assistenza AI. Il codice e op
 
 ### Download e distribuzione
 
-La versione sorgente e 6.3.3. Scarica [l'ultima release pubblicata su GitHub](https://github.com/gloutchov/theNovelist/releases/latest), con distributivi e checksum SHA-256.
+La versione sorgente e 6.3.4. Scarica [l'ultima release pubblicata su GitHub](https://github.com/gloutchov/theNovelist/releases/latest), con distributivi e checksum SHA-256.
 
-La 6.3.3 aggiorna TipTap alla 3.35.2 e gli strumenti di sviluppo `globals` e Prettier. Su Windows sono passati tutti i 46 test Chromium e 12 esecuzioni consecutive del test «Sostituisci tutto». La CI macOS e passata dopo l'integrazione degli aggiornamenti.
+La 6.3.4 aggiorna Electron alla 45.8.2, TipTap alla 3.35.3, `docx` alla 9.21.0, `ws` alla 8.23.4 e le dipendenze di sviluppo e packaging. L'audit npm del 1 gennaio 2027 non rileva vulnerabilita note nel lockfile candidato. Le verifiche locali su macOS includono 121 unit test, 46 E2E Chromium e 3 E2E Electron, con persistenza SQLite e DOCX formattato; le prove Whisper con fixture esterne sono saltate. Le nuove versioni richiedono Node.js aggiornato solo per chi compila da sorgente; l'app distribuita include Electron.
 
 Le verifiche della 6.3.2 includono la CI su macOS (`quality` ed Electron smoke) e i test su Linux (lint, typecheck, test unitari, e2e e smoke Electron). Il 14 dicembre 2026 il progettista ha confermato su Windows 11 l'esito positivo dei comandi npm previsti, la creazione dell'installer e della build portatile e l'installazione dell'app. In un progetto nuovo ha verificato l'editor con abbreviazioni e caporali, l'esportazione DOCX di un capitolo e la dettatura con OpenAI e Whisper locale.
 
@@ -94,7 +94,7 @@ La prova automatica locale e stata eseguita su macOS arm64 con il binario Homebr
 
 Requisiti:
 
-- Node.js 22.13+ (serie 22) oppure 24+
+- Node.js 22.22.2+ (serie 22), 24.15.0+ (serie 24) oppure 26+; richiesto da `node-gyp` 13.2.0 per la compilazione nativa
 - npm 10+
 
 Installazione e avvio:
@@ -138,9 +138,9 @@ The app started as a personal project built with AI assistance. The code is open
 
 ### Download and Distribution
 
-The source version is 6.3.3. Download [the latest published GitHub release](https://github.com/gloutchov/theNovelist/releases/latest), including distributables and SHA-256 checksums.
+The source version is 6.3.4. Download [the latest published GitHub release](https://github.com/gloutchov/theNovelist/releases/latest), including distributables and SHA-256 checksums.
 
-Version 6.3.3 updates TipTap to 3.35.2 and updates the development tools `globals` and Prettier. On Windows, all 46 Chromium tests passed, and Find and Replace passed in 12 consecutive targeted runs. macOS CI passed after the dependency updates were merged.
+Version 6.3.4 updates Electron to 45.8.2, TipTap to 3.35.3, `docx` to 9.21.0, `ws` to 8.23.4, and development and packaging dependencies. The npm audit on 1 January 2027 reports no known vulnerabilities in the candidate lockfile. Local macOS validation includes 121 unit tests, 46 Chromium E2E tests, and 3 Electron E2E tests, with SQLite persistence and formatted DOCX export; Whisper tests requiring external fixtures were skipped. The updated Node.js requirement applies only to source builds; the distributed app includes Electron.
 
 Version 6.3.2 was checked in CI on macOS (`quality` and Electron smoke) and tested on Linux (lint, typecheck, unit tests, e2e, and Electron smoke). On 14 December 2026, the project owner confirmed that the planned npm commands passed on Windows 11, both the installer and portable build were produced, and the installer ran successfully. In a new project, they checked abbreviations and guillemets in the editor, chapter DOCX export, and dictation with OpenAI and local Whisper.
 
@@ -207,7 +207,7 @@ Automated local validation ran on macOS arm64 with the Homebrew binary and multi
 
 Requirements:
 
-- Node.js 22.13+ (22.x) or 24+
+- Node.js 22.22.2+ (22.x), 24.15.0+ (24.x), or 26+; required by `node-gyp` 13.2.0 for native builds
 - npm 10+
 
 Install and run:
