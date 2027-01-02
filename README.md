@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Versione sorgente / Source version:</strong> 6.4.0<br />
+  <strong>Versione sorgente / Source version:</strong> 6.4.1<br />
   <strong>Piattaforme / Platforms:</strong> macOS, Windows<br />
   <strong>Licenza / License:</strong> Apache 2.0<br />
   <strong>Sito / Website:</strong> <a href="https://thenovelist.glaucosilvestri.it/">thenovelist.glaucosilvestri.it</a>
@@ -25,7 +25,9 @@ L'app nasce come progetto personale realizzato con assistenza AI. Il codice e op
 
 ### Download e distribuzione
 
-La versione sorgente e 6.4.0. Scarica [l'ultima release pubblicata su GitHub](https://github.com/gloutchov/theNovelist/releases/latest), con distributivi e checksum SHA-256.
+La versione sorgente e 6.4.1. Scarica [l'ultima release pubblicata su GitHub](https://github.com/gloutchov/theNovelist/releases/latest), con distributivi e checksum SHA-256.
+
+La 6.4.1 migra la toolchain a Vite 8.4.6 e plugin React 6.3.1, mantenendo Electron, Vitest e il motore delle lavagne invariati. Non introduce nuove funzioni o modifiche al formato dei progetti.
 
 La 6.4.0 aggiorna il motore delle lavagne a XYFlow 13.0.3, mantenendo selezione, spostamenti, collegamenti e formato dei progetti. La toolchain Vite resta invariata.
 
@@ -140,7 +142,9 @@ The app started as a personal project built with AI assistance. The code is open
 
 ### Download and Distribution
 
-The source version is 6.4.0. Download [the latest published GitHub release](https://github.com/gloutchov/theNovelist/releases/latest), including distributables and SHA-256 checksums.
+The source version is 6.4.1. Download [the latest published GitHub release](https://github.com/gloutchov/theNovelist/releases/latest), including distributables and SHA-256 checksums.
+
+Version 6.4.1 migrates the build toolchain to Vite 8.4.6 and React plugin 6.3.1, retaining Electron, Vitest and the board engine. It introduces no new features or changes to the project format.
 
 Version 6.4.0 updates the board engine to XYFlow 13.0.3 while preserving selection, movement, connections and project format. The Vite toolchain remains unchanged.
 

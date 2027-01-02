@@ -62,6 +62,8 @@ npm run test:e2e:electron
 npm run build
 ```
 
+`npm run build` verifica anche la sintassi dei file generati `out/main/index.js` e `out/preload/index.cjs`, prima del collaudo Electron. Evitare nomi locali che collidono con gli shim CommonJS introdotti da electron-vite nel bundle ESM.
+
 Playwright usa browser locali nel repo:
 
 ```powershell

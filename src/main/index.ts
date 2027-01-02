@@ -8,7 +8,8 @@ import { getMainLanguage, setMainLanguage, translateMain } from './i18n';
 import { ProjectSessionManager } from './projects/session';
 import { isBlockedProductionShortcut, isDevToolsEnabled } from './security/debug-policy';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// electron-vite also emits a CommonJS compatibility shim in the ESM bundle.
+const mainDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectSessionManager = new ProjectSessionManager();
 const ABOUT_COPYRIGHT = 'Copyright © 2026 Gloutchov';
 let aboutWindow: BrowserWindow | null = null;
@@ -27,9 +28,9 @@ function getAppIconCandidates(): string[] {
   return [
     path.join(process.resourcesPath, 'icon.icns'),
     path.join(process.resourcesPath, 'icon.png'),
-    path.join(__dirname, '../../build/icon.icns'),
-    path.join(__dirname, '../../build/icon-mac.png'),
-    path.join(__dirname, '../../build/icon.png'),
+    path.join(mainDirectory, '../../build/icon.icns'),
+    path.join(mainDirectory, '../../build/icon-mac.png'),
+    path.join(mainDirectory, '../../build/icon.png'),
     path.join(process.resourcesPath, 'build/icon.png'),
   ];
 }
@@ -294,7 +295,7 @@ function createWindow(): void {
     minWidth: 1024,
     minHeight: 680,
     webPreferences: {
-      preload: path.join(__dirname, '../preload/index.cjs'),
+      preload: path.join(mainDirectory, '../preload/index.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
@@ -362,7 +363,7 @@ function createWindow(): void {
     return;
   }
 
-  const appEntryPath = path.join(__dirname, '../renderer/index.html');
+  const appEntryPath = path.join(mainDirectory, '../renderer/index.html');
   const appEntryUrl = pathToFileURL(appEntryPath).toString();
   installWindowSecurityGuards(mainWindow, appEntryUrl);
   void mainWindow.loadFile(appEntryPath);
