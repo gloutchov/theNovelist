@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  applyEdgeChanges,
-  applyNodeChanges,
   Background,
   ConnectionMode,
   Controls,
@@ -257,12 +255,12 @@ export default function SceneBoard({
   }, [refreshScenes, sceneEditorDirty]);
 
   const onNodesChange: OnNodesChange<SceneCanvasNode> = useCallback(
-    (changes) => setNodes((currentNodes) => applyNodeChanges(changes, currentNodes)),
+    (changes) => setNodes((currentNodes) => changes.applyTo(currentNodes)),
     [],
   );
 
   const onEdgesChange: OnEdgesChange = useCallback((changes) => {
-    setEdges((currentEdges) => applyEdgeChanges(changes, currentEdges));
+    setEdges((currentEdges) => changes.applyTo(currentEdges));
   }, []);
 
   async function handleConnect(connection: Connection): Promise<void> {

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Versione sorgente / Source version:</strong> 6.3.4<br />
+  <strong>Versione sorgente / Source version:</strong> 6.4.0<br />
   <strong>Piattaforme / Platforms:</strong> macOS, Windows<br />
   <strong>Licenza / License:</strong> Apache 2.0<br />
   <strong>Sito / Website:</strong> <a href="https://thenovelist.glaucosilvestri.it/">thenovelist.glaucosilvestri.it</a>
@@ -25,7 +25,9 @@ L'app nasce come progetto personale realizzato con assistenza AI. Il codice e op
 
 ### Download e distribuzione
 
-La versione sorgente e 6.3.4. Scarica [l'ultima release pubblicata su GitHub](https://github.com/gloutchov/theNovelist/releases/latest), con distributivi e checksum SHA-256.
+La versione sorgente e 6.4.0. Scarica [l'ultima release pubblicata su GitHub](https://github.com/gloutchov/theNovelist/releases/latest), con distributivi e checksum SHA-256.
+
+La 6.4.0 aggiorna il motore delle lavagne a XYFlow 13.0.3, mantenendo selezione, spostamenti, collegamenti e formato dei progetti. La toolchain Vite resta invariata.
 
 La 6.3.4 aggiorna Electron alla 45.8.2, TipTap alla 3.35.3, `docx` alla 9.21.0, `ws` alla 8.23.4 e le dipendenze di sviluppo e packaging. L'audit npm del 1 gennaio 2027 non rileva vulnerabilita note nel lockfile candidato. Le verifiche locali su macOS includono 121 unit test, 46 E2E Chromium e 3 E2E Electron, con persistenza SQLite e DOCX formattato; le prove Whisper con fixture esterne sono saltate. Le nuove versioni richiedono Node.js aggiornato solo per chi compila da sorgente; l'app distribuita include Electron.
 
@@ -138,7 +140,9 @@ The app started as a personal project built with AI assistance. The code is open
 
 ### Download and Distribution
 
-The source version is 6.3.4. Download [the latest published GitHub release](https://github.com/gloutchov/theNovelist/releases/latest), including distributables and SHA-256 checksums.
+The source version is 6.4.0. Download [the latest published GitHub release](https://github.com/gloutchov/theNovelist/releases/latest), including distributables and SHA-256 checksums.
+
+Version 6.4.0 updates the board engine to XYFlow 13.0.3 while preserving selection, movement, connections and project format. The Vite toolchain remains unchanged.
 
 Version 6.3.4 updates Electron to 45.8.2, TipTap to 3.35.3, `docx` to 9.21.0, `ws` to 8.23.4, and development and packaging dependencies. The npm audit on 1 January 2027 reports no known vulnerabilities in the candidate lockfile. Local macOS validation includes 121 unit tests, 46 Chromium E2E tests, and 3 Electron E2E tests, with SQLite persistence and formatted DOCX export; Whisper tests requiring external fixtures were skipped. The updated Node.js requirement applies only to source builds; the distributed app includes Electron.
 

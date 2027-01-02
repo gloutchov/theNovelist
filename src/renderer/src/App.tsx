@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  applyEdgeChanges,
-  applyNodeChanges,
   Background,
   ConnectionMode,
   Controls,
@@ -2028,7 +2026,7 @@ export default function App() {
   );
 
   const onPlotNodesChange: OnNodesChange<PlotCanvasNode> = useCallback((changes) => {
-    setPlotNodes((prev) => applyNodeChanges(changes, prev));
+    setPlotNodes((prev) => changes.applyTo(prev));
   }, []);
 
   const onPlotNodeDragStop: OnNodeDrag<PlotCanvasNode> = useCallback(
@@ -2060,11 +2058,11 @@ export default function App() {
   );
 
   const onNodesChange: OnNodesChange<ChapterCanvasNode> = useCallback((changes) => {
-    setNodes((prev) => applyNodeChanges(changes, prev));
+    setNodes((prev) => changes.applyTo(prev));
   }, []);
 
   const onEdgesChange: OnEdgesChange<Edge> = useCallback((changes) => {
-    setEdges((prev) => applyEdgeChanges(changes, prev));
+    setEdges((prev) => changes.applyTo(prev));
   }, []);
 
   const onEdgeClick: EdgeMouseHandler = useCallback((_event, edge) => {

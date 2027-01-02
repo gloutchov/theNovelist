@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  applyEdgeChanges,
-  applyNodeChanges,
   Background,
   ConnectionMode,
   Controls,
@@ -516,11 +514,11 @@ export default function CharacterBoard({
   }, [currentProject, onStatus, refreshCards, refreshChapterOptions, refreshCodexSettings, t]);
 
   const onNodesChange: OnNodesChange<CharacterCanvasNode> = useCallback((changes) => {
-    setNodes((prev) => applyNodeChanges(changes, prev));
+    setNodes((prev) => changes.applyTo(prev));
   }, []);
 
   const onEdgesChange: OnEdgesChange = useCallback((changes) => {
-    setEdges((prev) => applyEdgeChanges(changes, prev));
+    setEdges((prev) => changes.applyTo(prev));
   }, []);
 
   async function handleConnect(connection: Connection): Promise<void> {

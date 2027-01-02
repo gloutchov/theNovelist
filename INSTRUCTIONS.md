@@ -186,6 +186,8 @@ The left side of the application usually contains a series of options useful for
 The right side is the workspace. It is a board on which to place blocks, where each block represents an element related to the selected view, and decide how to connect them to each other. In analysis pages, as well as in the dashboard and memory, the information specific to the selected view will be shown.
 Individual elements can be selected, moved using click-and-drag, or deleted. It is also possible to select multiple elements either by holding down the CTRL key and clicking on individual objects, or by holding down the left mouse button and creating a selection area containing the desired objects. Once a group of elements has been selected, they can be moved or deleted just like a single object.
 
+Version 6.4.0 updates the board rendering engine without changing the project format. Keeping a separate copy of the complete project before updating is still recommended.
+
 ## Chapters/Scenes Canvas: How the text editor works
 
 The text editor is very simple. Here too it is divided into two distinct areas:

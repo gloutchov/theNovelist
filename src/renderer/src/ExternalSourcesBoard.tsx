@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
 import {
-  applyEdgeChanges,
-  applyNodeChanges,
   Background,
   ConnectionMode,
   Controls,
@@ -174,11 +172,11 @@ export default function ExternalSourcesBoard({
   useEffect(() => subscribeExternalSourceAiProcessing(setAiProcessing), []);
 
   const onNodesChange: OnNodesChange<ExternalSourceNode> = useCallback((changes) => {
-    setNodes((prev) => applyNodeChanges(changes, prev));
+    setNodes((prev) => changes.applyTo(prev));
   }, []);
 
   const onEdgesChange: OnEdgesChange = useCallback((changes) => {
-    setEdges((prev) => applyEdgeChanges(changes, prev));
+    setEdges((prev) => changes.applyTo(prev));
   }, []);
 
   const onSelectionChange = useCallback(
