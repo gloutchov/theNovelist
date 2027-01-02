@@ -149,9 +149,15 @@ test.describe('electron real e2e workflows', () => {
     const { app, window } = await launchBuiltElectronApp({
       NOVELIST_TEST_PROJECT_DIRECTORY: rootPath,
     });
+    let savedChapter: { id: string; contentJson: string; wordCount: number } | undefined;
 
     try {
       await expect(window.getByRole('heading', { name: 'The Novelist' })).toBeVisible();
+      expect(await window.evaluate(() => ({
+        require: typeof (globalThis as { require?: unknown }).require,
+        process: typeof (globalThis as { process?: unknown }).process,
+        projectApi: typeof globalThis.window.novelistApi?.createProject,
+      }))).toEqual({ require: 'undefined', process: 'undefined', projectApi: 'function' });
       await createProjectFromUi(window, rootPath, projectName);
       await createDefaultPlotFromUi(window);
 
@@ -213,8 +219,27 @@ test.describe('electron real e2e workflows', () => {
       expect(documentRow?.contentJson ?? '').toContain('Testo in grassetto');
       expect(documentRow?.contentJson ?? '').toContain('"type":"bold"');
       expect(documentRow?.wordCount ?? 0).toBeGreaterThan(0);
+      savedChapter = { id: nodeRow!.id, contentJson: documentRow.contentJson, wordCount: documentRow.wordCount };
     } finally {
       await app.close();
+    }
+
+    // A fresh process and profile must read the formatted text from the on-disk database.
+    const reopened = await launchBuiltElectronApp();
+    try {
+      await expect(reopened.window.getByRole('heading', { name: 'The Novelist' })).toBeVisible();
+      const persisted = await reopened.window.evaluate(async ({ projectRoot, chapterId }) => {
+        const api = globalThis.window.novelistApi;
+        await api.openProject({ rootPath: projectRoot });
+        const state = await api.getStoryState();
+        const document = await api.getChapterDocument({ chapterNodeId: chapterId });
+        return { node: state.nodes.find((node) => node.id === chapterId), document };
+      }, { projectRoot: path.join(rootPath, projectName), chapterId: savedChapter!.id });
+      expect(persisted.node?.title).toBe('Capitolo DB Reale');
+      expect(persisted.document.contentJson).toBe(savedChapter!.contentJson);
+      expect(persisted.document.wordCount).toBe(savedChapter!.wordCount);
+    } finally {
+      await reopened.app.close();
     }
   });
 

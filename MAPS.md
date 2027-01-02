@@ -8,7 +8,7 @@ Mappa del repository The Novelist.
 
 ## Italiano
 
-Questa mappa descrive la distribuzione dei file principali e le responsabilita dei moduli. E aggiornata alla versione sorgente 6.4.0, con Electron 45.8.2, XYFlow 13.0.3 e dettatura OpenAI e Whisper locale negli editor capitolo e scena.
+Questa mappa descrive la distribuzione dei file principali e le responsabilita dei moduli. E aggiornata alla versione sorgente 6.4.1, con Vite 8.4.6, plugin React 6.3.1, Electron 45.8.2, XYFlow 13.0.3 e dettatura OpenAI e Whisper locale negli editor capitolo e scena.
 
 ### Vista generale
 
@@ -229,7 +229,7 @@ i18n/
 tests/e2e/
 |-- canvas-selection-elevation.spec.ts
 |-- electron-smoke.spec.ts            # Smoke Electron con profilo temporaneo verificato.
-|-- electron-workflows.spec.ts        # IPC/SQLite, editor e DOCX; anche su pacchetto isolato.
+|-- electron-workflows.spec.ts        # IPC/SQLite, isolamento renderer, riapertura editor e DOCX; anche su pacchetto isolato.
 |-- performance.spec.ts
 |-- plot-board-current-ui.spec.ts
 |-- smoke.spec.ts
@@ -298,7 +298,7 @@ Queste cartelle sono output o dipendenze locali e non sono il punto di ingresso 
 
 ## English
 
-This map describes the main file layout and module responsibilities. It is updated for source version 6.4.0, with Electron 45.8.2, XYFlow 13.0.3 and OpenAI and local Whisper dictation in chapter and scene editors.
+This map describes the main file layout and module responsibilities. It is updated for source version 6.4.1, with Vite 8.4.6, React plugin 6.3.1, Electron 45.8.2, XYFlow 13.0.3 and OpenAI and local Whisper dictation in chapter and scene editors.
 
 ### Overview
 
@@ -519,7 +519,7 @@ i18n/
 tests/e2e/
 |-- canvas-selection-elevation.spec.ts
 |-- electron-smoke.spec.ts            # Electron smoke with verified temporary profile.
-|-- electron-workflows.spec.ts        # IPC/SQLite, editor and DOCX; also on isolated package.
+|-- electron-workflows.spec.ts        # IPC/SQLite, renderer isolation, editor reopen and DOCX; also on isolated package.
 |-- performance.spec.ts
 |-- plot-board-current-ui.spec.ts
 |-- smoke.spec.ts

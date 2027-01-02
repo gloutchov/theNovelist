@@ -185,7 +185,7 @@ Il lato sinistro dell'applicazione, solitamente, ha una serie di opzioni utili p
 Il lato destro è il foglio di lavoro. Si tratta di una lavagna su cui appoggiare i blocchi (ogni blocco rappresenta un elemento relativo alla vista scelta), e decidere come connettere l'uno all'altro. Nelle pagine di analisi, così come nel cruscotto e nella memoria, saranno mostrate le informazioni relative alle specificità della vista scelta.
 I singoli elementi possono essere presi, spostati con click e trascina, o cancellati. E' inoltre possibile selezionare più elementi sia tenendo premuto il tasto CTRL e cliccando sui singoli oggetti, sia tenendo premuto il tasto sinistro del mouse e creando un'area di selezione che comprenda gli oggetti desiderati. Una volta selezionato un gruppo di elementi, come per un singolo oggetto, è possibile spostarli, o cancellarli.
 
-La 6.4.0 aggiorna il motore grafico delle lavagne senza cambiare il formato dei progetti. Prima dell'aggiornamento resta consigliata una copia separata del progetto completo.
+La 6.4.0 aggiorna il motore grafico delle lavagne; la 6.4.1 aggiorna solo gli strumenti di compilazione. Il formato dei progetti non cambia. Prima dell'aggiornamento resta consigliata una copia separata del progetto completo.
 
 ## Canvas Capitoli/Scene: Come Funziona l'editor di testo
 
