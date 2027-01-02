@@ -326,3 +326,77 @@ test('locations canvas keeps dragged location node selected and above the others
   await dragNode(page, primaryNode, 140, 30);
   await expectNodeSelectedAndElevated(primaryNode, secondaryNode);
 });
+
+async function connectHandles(page: Page, source: Locator, target: Locator): Promise<void> {
+  const from = source.locator('[data-handleid="handle-right"]');
+  const to = target.locator('[data-handleid="handle-left"]');
+  await expect(from).toBeVisible();
+  await expect(to).toBeVisible();
+  const [a, b] = await Promise.all([from.boundingBox(), to.boundingBox()]);
+  if (!a || !b) throw new Error('Connection handles not positioned');
+  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 18 });
+  await page.mouse.up();
+}
+
+test('chapter connections retain endpoint handles and can be removed without deleting nodes', async ({ page }) => {
+  await createProject(page, 'E2E Chapter Connections');
+  await createChapter(page, 'Capitolo Sorgente');
+  await createChapter(page, 'Capitolo Destinazione');
+  const source = getCanvasNodeByText(page, 'Capitolo Sorgente');
+  const target = getCanvasNodeByText(page, 'Capitolo Destinazione');
+  await waitForStableNodeBoxes([source, target]);
+  await connectHandles(page, source, target);
+  await expect.poll(async () => page.evaluate(async () => (await window.novelistApi.getStoryState()).edges.length)).toBe(1);
+  const saved = await page.evaluate(async () => window.novelistApi.getStoryState());
+  expect(saved.edges[0]).toMatchObject({
+    sourceId: saved.nodes.find((node) => node.title === 'Capitolo Sorgente')?.id,
+    targetId: saved.nodes.find((node) => node.title === 'Capitolo Destinazione')?.id,
+    sourceHandle: 'handle-right', targetHandle: 'handle-left',
+  });
+  await expect(page.locator('.canvas-wrap .react-flow__edge')).toHaveCount(1);
+  const controls = page.locator('.canvas-wrap .react-flow__controls button svg');
+  await expect(controls).toHaveCount(4);
+  for (const icon of await controls.all()) {
+    const box = await icon.boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(10);
+    expect(box?.height).toBeGreaterThanOrEqual(10);
+  }
+  await page.getByRole('button', { name: 'Trame', exact: true }).click();
+  await page.getByRole('button', { name: 'Capitoli', exact: true }).click();
+  const edge = page.locator('.canvas-wrap .react-flow__edge');
+  await expect(edge).toHaveCount(1);
+  await edge.focus();
+  await edge.press('Enter');
+  await expect(edge).toHaveClass(/selected/);
+  await edge.press('Delete');
+  await expect.poll(async () => page.evaluate(async () => (await window.novelistApi.getStoryState()).edges.length)).toBe(0);
+  await expect(page.locator('.canvas-wrap .react-flow__node')).toHaveCount(2);
+});
+
+test('external sources support connection and saved position across board changes', async ({ page }) => {
+  await createProject(page, 'E2E Source Connections');
+  await page.evaluate(async () => window.novelistApi.importExternalSources({
+    files: [
+      { filePath: '/tmp/QA-alpha.txt', positionX: 100, positionY: 100 },
+      { filePath: '/tmp/QA-beta.txt', positionX: 300, positionY: 100 },
+    ],
+    allowAiAnalysis: false, allowAiPdfOcr: false,
+  }));
+  await page.getByRole('button', { name: 'Appunti', exact: true }).click();
+  const source = getCanvasNodeByText(page, 'QA-alpha.txt');
+  const target = getCanvasNodeByText(page, 'QA-beta.txt');
+  await waitForStableNodeBoxes([source, target]);
+  await connectHandles(page, source, target);
+  await expect.poll(async () => page.evaluate(async () => (await window.novelistApi.getExternalSourcesState()).edges.length)).toBe(1);
+  const original = await page.evaluate(async () => window.novelistApi.getExternalSourcesState());
+  expect(original.edges[0]).toMatchObject({ sourceId: original.sources[0].id, targetId: original.sources[1].id, sourceHandle: 'handle-right', targetHandle: 'handle-left' });
+  await dragNode(page, source, 80, 35);
+  await expect.poll(async () => page.evaluate(async () => (await window.novelistApi.getExternalSourcesState()).sources[0].positionX)).not.toBe(original.sources[0].positionX);
+  await page.getByRole('button', { name: 'Capitoli', exact: true }).click();
+  await page.getByRole('button', { name: 'Appunti', exact: true }).click();
+  await expect(page.locator('.canvas-wrap .react-flow__edge')).toHaveCount(1);
+  await expect(source).toBeVisible();
+  await expect(target).toBeVisible();
+});

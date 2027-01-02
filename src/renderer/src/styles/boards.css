@@ -386,9 +386,26 @@
 }
 
 .react-flow__controls button {
+  /* XYFlow 13 styles use a cascade layer; keep app-wide button padding from shrinking icons. */
+  display: flex;
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
   background: var(--surface-primary);
   color: var(--text-strong);
   border-bottom: 1px solid var(--border-primary);
+}
+
+.react-flow__controls button:last-child {
+  border-bottom: 0;
+}
+
+.react-flow__controls button svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
 }
 
 .react-flow__controls button:hover {
